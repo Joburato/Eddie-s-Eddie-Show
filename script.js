@@ -440,7 +440,7 @@ function mostrarAbertura() {
     const salvo = lerSalvo();
     $('continuar-box').hidden = !salvo;
     if (salvo) {
-        $('continuar-info').textContent = `${salvo.nomes.join(', ')} · ${layoutDoRound(salvo.round).titulo}`;
+        $('continuar-info').textContent = `${layoutDoRound(salvo.round).titulo}: ${salvo.nomes.join(', ')}`;
     }
     for (let i = 0; i < 3; i++) adicionarCampoJogador();
     mostrarPacote();
