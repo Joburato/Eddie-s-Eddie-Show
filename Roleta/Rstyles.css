@@ -1,3 +1,8 @@
+@font-face {
+    font-family: 'Soloist Straight';
+    src: url('soloiststraight1.ttf') format('truetype');
+}
+
 * {
     font-family: 'Soloist Straight', sans-serif;
     color: rgb(255, 255, 255);    

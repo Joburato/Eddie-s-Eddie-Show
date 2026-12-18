@@ -1,702 +1,480 @@
-var numpl = parseInt(prompt("Quantos Jogadores?"), 10);
-var counter = 0
-var counter1 = 0
-var count6 = numpl-1;
-var jogadores = []
-var pontos = []
-var dicaGratisUsada = []
-var pergunta = [
-    "Qual minha marca de chocolate favorito?",
-    "Qual desses não está no meu TOP 4?",
-    "Qual é o nome do vírus responsável pela infecção em Raccoon City no primeiro jogo da franquia?",
-    "Quantos sets de dados eu tenho?",
-    "Para qual desses filmes eu dei a menor nota?",
-    "Quem foi o criador do T-Vírus através da combinação do Progenitor com DNA de sanguessugas?",
-    "Qual minha forma favorita?",
-    "Para qual desses eu dei a maior nota?",
-    "Qual era o codinome de HUNK, dentro de sua unidade de elite?",
-    "Qual minha defesa mais usada em xadrez?",
-    "Qual foi minha review de Tróia?",
-    "Em Resident Evil 1, quem foi o arquiteto responsável pelo design da Mansão Spencer?",
-    "Qual meu filme de terror favorito?",
-    "Qual meu podcast mais escutado?",
-    "3 Verdades, 1 Mentira",
-    "Qual o nome da empresa em que trabalho?",
-    "Qual minha música favorita?",
-    "3 Verdades, 1 Mentira",
-    "Qual desses sistemas eu nunca joguei?",
-    "Qual meu artista mais ouvido em 2025?",
-    "3 Verdades, 1 Mentira",
-    "Qual meu sistema operacional favorito?",
-    "Qual a música que mais ouvi em 2025?",
-    "3 Verdades, 1 Mentira",
-    "O que tem escrito no quadro acima da minha mesa?",
-    "Qual desses eu não tenho na Steam?",
-    "Qual minha integrante favorita do Katseye?",
-    "Qual meu animal favorito?",
-    "Em qual desses jogos eu tenho mais horas?",
-    "Quem é a conexão entre Trem-Bala, Street Fighter, Contra o mundo e Peaky Blinders?",
-    "Qual foi o destino da minha última viagem?",
-    "Em qual desses eu tenho todas as conquistas?",
-    "Qual minha patinadora favorita?",
-    "Qual o meu browser?",
-    "Qual desses não está na minha lista de desejos?",
-    "Qual meu atleta favorito?",
-    "Qual meu mito grego favorito?",
-    "Qual meu jogo favorito?",
-    "Qual meu livro favorito do John Green?",
-    "Qual meu Shonnen favorito?",
-    "Qual é meu deus grego favorito?",
-    "Qual meu telefone?",
-    "Qual minha classe de RPG favorita?",
-    "Qual desses quadrinhos eu possuo?",
-    "Qual meu livro favorito de Stephen King?",
-    "Em qual desses jogos eu não possuo 100% das conquistas?",
-    "Qual a IA que eu uso?",
-    "Qual a peça mais recente do meu pc?"
-];  
+'use strict';
+// Parte visual. Toda jogada passa por agir(): guarda o estado anterior (Ctrl+Z), aplica a regra
+// de game.js, salva no navegador e redesenha a tela inteira a partir do estado.
+// Os onclick do index.html chamam as funções globais daqui (exibe, revelar, vai, passa...).
 
+const $ = (id) => document.getElementById(id);
+const CHAVE_SALVO = 'eddie-show-partida';
+const MAX_DESFAZER = 100;
+const PACOTE_INICIAL = validarPacote(PACOTE_PADRAO).pacote;
+const som = { correto: new Audio('imagens/correto.mp3'), errado: new Audio('imagens/errado.mp3') };
 
-var resposta = [
-    "Hershey's",
-    "Nestlé",
-    "Lindt",
-    "Milka",
-    "Karate Kid (2010)",
-    "10 Coisas que eu odeio em você",
-    "Trem-Bala",
-    "Superman (2025)",
-    "G-Virus",
-    "T-Virus",
-    "Las Plagas",
-    "C-Virus",
-    "Cinco",
-    "Três",
-    "Quatro",
-    "Dois",
-    "Parasita (3.5)",
-    "Alien (2.5)",
-    "Oldboy (4)",
-    "Onde os Fracos Não Têm Vez (3)",
-    "James Marcus",
-    "Edward Ashford",
-    "Ozwell E. Spencer",
-    "Alex Wesker",
-    "Círculo",
-    "Quadrado",
-    "Retângulo",
-    "Triângulo",
-    "A Barraca do Beijo 3 (4.5)",
-    "Garotas Malvadas 2 (4)",
-    "Liga da Justiça (3.5)",
-    "Halloween Ends (3)",
-    "Night Hawk",
-    "Mr. Death",
-    "Silver Fox",
-    "Lone Wolf",
-    "Caro-Kann",
-    "Siciliana",
-    "Francesa",
-    "Escandinavia",
-    "Sim vamos quebrar a estátua do deus do sol o que poderia dar errado?",
-    "Iliad (Redux)",
-    "SEAN BEAN O QUE VOCÊ ESTÁ FAZENDO COM ESSE CAVALO?",
-    "Pranking the Achaeans (Gone wrong)",
-    "Michael Warren",
-    "Travis Spencer",
-    "George Trevor",
-    "Henry Ashford",
-    "Sinners",
-    "The Thing (1982)",
-    "Evil Dead (2013)",
-    "Final Destination Bloodlines",
-    "Dungeons and Daddies",
-    "Vortex",
-    "Dead Meat podcast",
-    "Nerdcast",
-    "Meu pokémon favorito é o Oshawott.",
-    "Eu assisti todos os filmes da Marvel.",
-    "Eu tenho uma coleção completa no Valorant.",
-    "Eu li todos os contos do Edgar Allan Poe.",
-    "Techcomp",
-    "Grupo Ecomp",
-    "Gecomp Consultoria",
-    "Equipe Ecomp",
-    "When the Party’s Over – Billie Eilish",
-    "Exagerado – Cazuza",
-    "Bruises & Scratches – Sophie May",
-    "A Grave Mistake – Ice Nine Kills",
-    "Meu chocolate favorito é o branco.",
-    "Eu Nunca li um quadrinho do Flash Barry Allen.",
-    "Eu namoro Vic a 4 anos.",
-    "Eu conheço Davi a 18 anos.",
-    "Pathfinder",
-    "Ordem Paranormal",
-    "Relika",
-    "Vampiros",
-    "Jorge Rivera-Herans",
-    "Ice Nine Kills",
-    "Kendrick Lamar",
-    "Jão",
-    "Eu vou para São Paulo mês que vem.",
-    "O personagem no Valorant que tenho mais horas é o Sova.",
-    "Eu tenho a faixa laranja em Kung Fu.",
-    "Eu não como nenhum fruto do mar.",
-    "Windows 11",
-    "Arch Linux",
-    "Linux Mint",
-    "Fedora KDE",
-    "Storm - Jorge Rivera-Herans",
-    "Exagerado – Cazuza",
-    "Super Bowl Halftime Show - Kendrick Lamar",
-    "Welcome to Horrorwoord",
-    "Paramore é minha banda favorita.",
-    "Marco Checcheto é meu quadrinista favorito.",
-    "Minha série favorita é cobra Kai.",
-    "Eu tenho um 3DS.",
-    "Keep Gambling",
-    "Give up",
-    "Fih",
-    "Garlic Bread",
-    "Just Cause",
-    "Resident Evil",
-    "Superhot",
-    "God of war",
-    "Daniela",
-    "Meghan",
-    "Yoonchae",
-    "Sophia",
-    "Cacatua",
-    "Lontra",
-    "Tamanduaí",
-    "Kakapo",
-    "Tabletop Simulator",
-    "Bloons TD 6",
-    "Cyberpunk 2077",
-    "Marvel Rivals",
-    "Noah Centineo",
-    "Andrew Koji",
-    "Bill Skarsgård",
-    "Jessica Rothe",
-    "São Miguel do Gostoso",
-    "João Pessoa",
-    "Mossoró",
-    "São Paulo",
-    "Cyberpunk 2077",
-    "binding of Isaac: Repentance",
-    "Resident Evil 2",
-    "Marvel Spider-Man",
-    "Alysa Liu",
-    "Amber Glenn",
-    "Isabeau Levito",
-    "Yuzuru Hanyu",
-    "Zen",
-    "Chrome",
-    "Firefox",
-    "Vivaldi",
-    "The Quarry",
-    "Star Wars Outlaws",
-    "Assassin's Creed Black Flag Resynced",
-    "Baldur's Gate 3",
-    "Noah Lyle",
-    "Lebron James",
-    "Aspas",
-    "Richarlison",
-    "Aquiles",
-    "Hades e Persefone",
-    "Prometeu",
-    "Eros e Psiquê",
-    "Cyberpunk 2077",
-    "The binding of Isaac: Repentance+",
-    "Sifu",
-    "The Walking Dead",
-    "A Culpa é das estrelas",
-    "O Antropoceno revisado",
-    "Onde está você, Alaska?",
-    "Cidades de Papel",
-    "Dandadan",
-    "One Piece",
-    "Gurren Lagann",
-    "Chainsaw Man",
-    "Posidão",
-    "Aidoneus",
-    "Júpiter",
-    "Menrva",
-    "Iphone 11 Pro",
-    "Iphone 11",
-    "Iphone 14",
-    "Iphone 13",
-    "Ladino",
-    "Paladino",
-    "Mago",
-    "Bardo",
-    "Demolidor (2022)",
-    "Titãs: Estelar",
-    "Lore Olympus 3",
-    "Superman e a Autoridade",
-    "Misery",
-    "It",
-    "O Iluminado",
-    "Doutor Sono",
-    "Emily is Away",
-    "Marvel Spider-Man",
-    "Katana Zero",
-    "Speed Dating for Ghosts",
-    "ChatGPT",
-    "Gemini",
-    "Claude",
-    "ManusAI",
-    "SSD",
-    "Placa de vídeo",
-    "Memória",
-    "Monitor"
-];
+let jogo = null;
+let historico = [];
+let tela = null; // elementos gerados para a partida atual
+let suspense = false; // rufar tocando no FINAL
 
+function tocar(audio) {
+    audio.currentTime = 0;
+    audio.play().catch(() => {}); // navegador pode bloquear o som; o jogo segue
+}
 
-var correta = [3,4,2,3,2,1,4,1,2,1,2,3,3,4,1,2,2,1,1,1,4,4,3,2,1,2,2,4,1,2,2,4,1,1,3,1,4,4,3,3,2,4,2,4,2,3,2,2]
-var lead = 0;
-var log = 3
-var log1 = 3
-var pont = [200, 200, 200, 300, 300, 300, 400, 400, 400, 500, 500, 500, 200, 200, 200, 300, 300, 300, 400, 400, 400, 500, 500, 500, 200, 200, 200, 300, 300, 300, 400, 400, 400, 500, 500, 500, 200, 200, 200, 300, 300, 300, 400, 400, 400, 500, 500, 500, ]
+function ajustarPalco() {
+    const { escala, x, y } = encaixarPalco(innerWidth, innerHeight);
+    $('palco').style.transform = `translate(${x}px, ${y}px) scale(${escala})`;
+}
+addEventListener('resize', ajustarPalco);
+ajustarPalco();
 
-var correto = new Audio('imagens/correto.mp3');
-var errado = new Audio('imagens/errado.mp3');
+function criar(tag, classe, pai, texto) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto !== undefined) el.textContent = texto;
+    pai.append(el);
+    return el;
+}
 
-var round = 0
+// ---------- Salvar e desfazer
 
-function vai(){
-
-    round++;
-
-    if(round == 1){
-
-        var div = document.getElementById("grid1");
-        div.style.left = "-132.15%";
-
-        var div = document.getElementById("titulos1");
-        div.style.left = "-132.15%";
-
-        var div = document.getElementById("score");
-        div.style.left = "39.6vw";
+function lerSalvo() {
+    try {
+        const texto = localStorage.getItem(CHAVE_SALVO);
+        return texto ? restaurar(texto) : null;
+    } catch {
+        return null; // navegador sem localStorage (modo privado restrito): só não salva
     }
+}
 
-    if(round == 2){
+function salvar() {
+    try { localStorage.setItem(CHAVE_SALVO, serializar(jogo)); } catch { /* sem espaço ou bloqueado: segue sem salvar */ }
+}
 
-        var div = document.getElementById("grid2");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("titulos2");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("score");
-        div.style.left = "-52.6vw";
-
-        document.getElementById("round").innerHTML = "Round 2";
+function agir(acao) {
+    if (!jogo || suspense) return null;
+    const antes = serializar(jogo);
+    const resultado = acao(jogo);
+    if (serializar(jogo) !== antes) {
+        historico.push(antes);
+        if (historico.length > MAX_DESFAZER) historico.shift();
+        salvar();
+        desenhar();
     }
+    return resultado;
+}
 
-    if(round == 3){
+function desfazer() {
+    if (!jogo || suspense || historico.length === 0 || roletaJogo.girando) return;
+    const anterior = restaurar(historico.pop());
+    if (!anterior) return;
+    jogo = anterior;
+    fecharRoleta();
+    salvar();
+    desenhar();
+}
 
-        var div = document.getElementById("grid2");
-        div.style.left = "-132.15%";
+// ---------- Montagem da tela para a partida
 
-        var div = document.getElementById("titulos2");
-        div.style.left = "-132.15%";
+function criarSlot(classe, display, pai) {
+    const div = criar('div', classe, pai);
+    div.style.display = display;
+    return { div, nome: criar('h1', '', div), pontos: criar('p', '', div) };
+}
 
-        var div = document.getElementById("score2");
-        div.style.left = "39.6vw";
-    }
+const slotExistente = (div) => ({ div, nome: div.querySelector('h1'), pontos: div.querySelector('p') });
 
-    if(round == 4){
-
-        var div = document.getElementById("grid3");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("titulos3");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("score2");
-        div.style.left = "-52.6vw";
-
-        document.getElementById("round").innerHTML = "Round 3";
-    }
-
-    if(round == 5){
-
-        var div = document.getElementById("grid3");
-        div.style.left = "-132.15%";
-
-        var div = document.getElementById("grid4");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("titulos3");
-        div.style.left = "-132.15%";
-
-        var div = document.getElementById("titulos4");
-        div.style.left = "32.15%";
-
-        document.getElementById("round").innerHTML = "Round B";
-    }
-
-    if(round == 6){
-        const leaders = getDescendingIndexes(pontos);
-        console.log(leaders);
-
-        var counter4 = 3;
-
-        while (counter4 < numpl){
-            var div = document.getElementById("scf" + counter4)
-            div.style.display = "flex";
-    
-            counter4++;
+function montarTela() {
+    const { categorias, perguntas } = jogo.pacote;
+    categorias.forEach((nomes, q) => {
+        const div = $('titulos' + (q + 1));
+        div.replaceChildren();
+        for (const nome of nomes) {
+            const span = criar('span', '', div, nome);
+            if (nome.length > 14) span.style.fontSize = '30px'; // nomes longos, como "3 verdades, 1 mentira"
         }
+    });
 
-        var counter45 = 0;
+    for (let q = 1; q <= 4; q++) $('grid' + q).replaceChildren();
+    const quadrados = perguntas.map((p, i) => {
+        const img = criar('img', 'p11', $('grid' + (Math.floor(i / 12) + 1)));
+        img.alt = String(p.pontos);
+        img.addEventListener('click', () => exibe(i));
+        return img;
+    });
 
-        while (counter45 < numpl){
+    const placares = ['score', 'score2'].map((id) => {
+        const grade = $(id).querySelector('.score-grid');
+        grade.replaceChildren();
+        return jogo.nomes.map(() => criarSlot('scpl', 'block', grade));
+    });
 
-            document.getElementById("scplf" + counter45).innerHTML = jogadores[leaders[counter45]];
-    
-            document.getElementById("scpf" + counter45).innerHTML = pontos[leaders[counter45]];
-    
-            counter45++;
+    // Final: 1º, 2º e 3º têm lugar fixo no HTML; do 4º em diante vão para a grade.
+    document.querySelector('.scoref-grid').replaceChildren();
+    const finais = jogo.nomes.map((_, i) =>
+        i < 3 ? slotExistente($('scf' + i)) : criarSlot('scpf', 'flex', document.querySelector('.scoref-grid')));
+    for (let i = 0; i < 3; i++) {
+        $('scf' + i).style.opacity = '';
+        slotExistente($('scf' + i)).nome.textContent = '';
+        slotExistente($('scf' + i)).pontos.textContent = '';
+    }
+
+    document.querySelectorAll('#opcoes .btnpl').forEach((b) => b.remove());
+    const ladroes = jogo.nomes.map((nome, i) => {
+        const b = document.createElement('button');
+        b.className = 'btnpl';
+        b.textContent = nome;
+        b.addEventListener('click', () => test(i));
+        $('btn-roleta').before(b);
+        return b;
+    });
+
+    tela = { quadrados, placares, finais, ladroes };
+}
+
+// ---------- Desenho a partir do estado
+
+const POSICOES = {
+    grid: { dir: '132.15%', centro: '32.15%', esq: '-132.15%' },
+    titulos: { dir: '132.15%', centro: '32%', esq: '-132.15%' },
+    score: { dir: '2010px', centro: '760px', esq: '-1010px' },
+    scald: { dir: '2010px', centro: '618px' },
+};
+const botao = (k) => $('botaoresposta' + k);
+const botaoRoubo = (k) => $('botaoresposta1' + k);
+const mostrar = (id, visivel, display = 'block') => { $(id).style.display = visivel ? display : 'none'; };
+
+function desenhar() {
+    const { nomes, pontos, vez, pacote } = jogo;
+    $('player').textContent = nomes[vez];
+    $('pontos').textContent = pontos[vez];
+    for (const slots of tela.placares) {
+        slots.forEach((s, i) => {
+            s.nome.textContent = nomes[i];
+            s.pontos.textContent = pontos[i];
+        });
+    }
+
+    tela.quadrados.forEach((img, i) => {
+        const src = `imagens/${pacote.perguntas[i].pontos}${jogo.resolvidas.has(i) ? 'c' : ''}.png`;
+        if (img.getAttribute('src') !== src) img.src = src;
+    });
+
+    $('perguntas').style.top = jogo.aberta ? '20px' : '200%';
+    if (jogo.atual !== null) desenharPergunta();
+
+    const { titulo, lados } = layoutDoRound(jogo.round);
+    for (const [id, lado] of Object.entries(lados)) $(id).style.left = POSICOES[id.replace(/\d+$/, '')][lado];
+    $('round').textContent = titulo;
+
+    // FINAL: revela do último colocado para o primeiro.
+    ranking(pontos).forEach((j, pos) => {
+        const slot = tela.finais[pos];
+        slot.nome.textContent = nomes[j];
+        slot.pontos.textContent = pontos[j];
+        slot.div.style.opacity = jogo.round === ROUND_FINAL && pos >= nomes.length - jogo.revelados ? '1' : '';
+    });
+
+    sincronizarCronometro();
+}
+
+function desenharPergunta() {
+    const p = jogo.pacote.perguntas[jogo.atual];
+    const { fase, resolucao, escolha, escolhaRoubo } = jogo;
+    const corPrincipal = [];
+    const corRoubo = [];
+    if (resolucao === 'acerto') corPrincipal[escolha] = 'green';
+    if (resolucao === 'apresentador' || resolucao === 'desistiu') corPrincipal[p.correta] = 'green';
+    if (escolha !== null && resolucao !== 'acerto') corRoubo[escolha] = 'red';
+    if (resolucao === 'roubo') {
+        corRoubo[escolhaRoubo] = escolhaRoubo === p.correta ? 'green' : 'red';
+        corRoubo[p.correta] = 'green';
+    }
+
+    $('pergunta').textContent = p.pergunta;
+    p.respostas.forEach((texto, i) => {
+        const k = i + 1;
+        botao(k).textContent = texto;
+        botaoRoubo(k).textContent = texto;
+        botao(k).style.backgroundColor = corPrincipal[k] || 'transparent';
+        botaoRoubo(k).style.backgroundColor = corRoubo[k] || 'transparent';
+    });
+
+    const telaDoRoubo = fase === 'resposta-roubo' || resolucao === 'roubo';
+    mostrar('options', fase !== 'roubo' && !telaDoRoubo, 'grid');
+    mostrar('options1', telaDoRoubo, 'grid');
+    mostrar('opcoes', fase === 'roubo', 'grid');
+    tela.ladroes.forEach((b, i) => { b.style.display = i === jogo.vez ? 'none' : 'block'; });
+    mostrar('btn-roleta', candidatosAoRoubo(jogo).length >= 2);
+    mostrar('btn-dica', fase === 'pergunta' && !jogo.dicaNestaPergunta);
+    $('dobro').hidden = !ehDobro(jogo, jogo.atual);
+}
+
+// ---------- Cronômetro (opcional, só avisa: quem decide é o apresentador)
+
+const cronometro = { pergunta: null, fim: 0, id: null };
+
+function sincronizarCronometro() {
+    const el = $('cronometro');
+    const ativo = jogo.segundos > 0 && jogo.aberta && jogo.fase === 'pergunta';
+    if (!ativo) {
+        clearInterval(cronometro.id);
+        cronometro.pergunta = null;
+        el.hidden = true;
+        return;
+    }
+    if (cronometro.pergunta === jogo.atual) return; // já está correndo (ou esgotou) nesta pergunta
+    clearInterval(cronometro.id);
+    cronometro.pergunta = jogo.atual;
+    cronometro.fim = Date.now() + jogo.segundos * 1000;
+    el.hidden = false;
+    el.classList.remove('esgotado');
+    const tique = () => {
+        const resta = Math.ceil((cronometro.fim - Date.now()) / 1000);
+        if (resta > 0) {
+            el.textContent = resta;
+            return;
         }
-
-        var div = document.getElementById("grid4");
-        div.style.left = "-132.15%";
-
-        var div = document.getElementById("titulos4");
-        div.style.left = "-132.15%";
-
-        document.getElementById("round").innerHTML = "O FINAL";
-
-        var div = document.getElementById("scald");
-        div.style.left = "32.2vw";
-    }
-
-    if(round > 6){
-        round--;
-        var div = document.getElementById("scf" + count6);
-        div.style.opacity = "100%";
-
-        count6--;
-    }   
-}
-
-function passa(){
-    if(round == 1){
-
-        var div = document.getElementById("grid1");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("titulos1");
-        div.style.left = "32%";
-
-        var div = document.getElementById("score");
-        div.style.left = "104.7vw";
-
-        round--;
-    }
-
-    if(round == 2){
-
-        var div = document.getElementById("grid2");
-        div.style.left = "132.15%";
-
-        var div = document.getElementById("titulos2");
-        div.style.left = "132.15%";
-
-        var div = document.getElementById("score");
-        div.style.left = "39.6vw";
-
-        round--;
-
-        document.getElementById("round").innerHTML = "Round 1";
-    }
-
-    if(round == 3){
-
-        var div = document.getElementById("grid2");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("titulos2");
-        div.style.left = "32%";
-
-        var div = document.getElementById("score2");
-        div.style.left = "104.7vw";
-
-        round--;
-    }
-
-    if(round == 4){
-
-        var div = document.getElementById("grid3");
-        div.style.left = "132.15%";
-
-        var div = document.getElementById("titulos3");
-        div.style.left = "132.15%";
-
-        var div = document.getElementById("score2");
-        div.style.left = "39.6vw";
-
-        round--;
-
-        document.getElementById("round").innerHTML = "Round 2";
-    }
-
-    if(round == 5){
-
-        var div = document.getElementById("grid4");
-        div.style.left = "132.15%";
-
-        var div = document.getElementById("grid3");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("titulos4");
-        div.style.left = "132.15%";
-
-        var div = document.getElementById("titulos3");
-        div.style.left = "32.15%";
-
-        document.getElementById("round").innerHTML = "Round 3";
-
-        round--;
-    }
-
-    if(round == 6){
-        var div = document.getElementById("grid4");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("titulos4");
-        div.style.left = "32.15%";
-
-        var div = document.getElementById("scald");
-        div.style.left = "104.7vw";
-
-        document.getElementById("round").innerHTML = "Round B";
-
-        round--;
-    }
-
-}
-
-function passar(){
-
-    counter1++;
-
-    if(counter1 > numpl){
-        counter1 = 1;
-    }
-    document.getElementById("player").innerHTML = jogadores[counter1-1];
-    document.getElementById("pontos").innerHTML = pontos[counter1-1];
-
-    var counter3 = 0
-
-    while (counter3 < numpl){
-        var div = document.getElementById("sc" + counter3)
-        div.style.display = "block";
-        var div = document.getElementById("scn" + counter3)
-        div.style.display = "block";
-
-        document.getElementById("scpl" + counter3).innerHTML = jogadores[counter3];
-
-        document.getElementById("scp" + counter3).innerHTML = pontos[counter3];
-
-        document.getElementById("scpln" + counter3).innerHTML = jogadores[counter3];
-
-        document.getElementById("scpn" + counter3).innerHTML = pontos[counter3];
-
-        counter3++;
-    }
-}
-
-while (counter < numpl){
-    jogadores.push(prompt("insira o nome do " + (counter+1) + "° jogador."));
-    pontos.push(0);
-    dicaGratisUsada.push(false);
-    counter++;
-}
-
-var passa1 = 0;
-
-while(passa1 == 0){
-    passar();
-    passa1 = 1;
-}
-
-counter = 0
-
-while (counter < numpl){
-    document.getElementById("player" + (counter+1)).innerHTML = jogadores[counter];
-    counter++;
-}
-
-
-function exibe(x){
-    var xy = pergunta[x];
-    document.getElementById("pergunta").innerHTML = xy;
-
-    var respostabotoes = x*4;
-    var respostanumeral = respostabotoes;
-
-    document.getElementById("botaoresposta1").innerHTML = resposta[respostanumeral];
-    document.getElementById("botaoresposta11").innerHTML = resposta[respostanumeral];
-
-    respostanumeral++;
-    document.getElementById("botaoresposta2").innerHTML = resposta[respostanumeral];
-    document.getElementById("botaoresposta12").innerHTML = resposta[respostanumeral];
-    
-    respostanumeral++;
-    document.getElementById("botaoresposta3").innerHTML = resposta[respostanumeral];
-    document.getElementById("botaoresposta13").innerHTML = resposta[respostanumeral];
-
-    respostanumeral++;
-    document.getElementById("botaoresposta4").innerHTML = resposta[respostanumeral];
-    document.getElementById("botaoresposta14").innerHTML = resposta[respostanumeral];
-
-    log = x;
-    
-    var div = document.getElementById("perguntas");
-    div.style.top = "20px";
-    document.getElementById("btn-dica").style.display = "block";
-
-    contadordeazuis = 0;
-    while(contadordeazuis < 4){
-        var div = document.getElementById("botaoresposta" + (contadordeazuis+1))
-        div.style.backgroundColor = "transparent";
-        var div = document.getElementById("botaoresposta1" + (contadordeazuis+1))
-        div.style.backgroundColor = "transparent";
-        contadordeazuis++;
+        el.textContent = 'TEMPO!';
+        el.classList.add('esgotado');
+        clearInterval(cronometro.id);
+        somTempoEsgotado();
     };
+    tique();
+    cronometro.id = setInterval(tique, 250);
 }
 
-function fecha(){
-    passar();
-    var div = document.getElementById("perguntas");
-    div.style.top = "200%";
+// ---------- Jogadas (onclick e atalhos)
 
-    var div = document.getElementById("options");
-    div.style.display = "grid";
-    
-    var div = document.getElementById("options1");
-    div.style.display = "none";
+function exibe(i) { agir((j) => abrirPergunta(j, i)); }
+function fecha() { agir(fecharPergunta); }
+function passar() { agir(passarVez); }
+function test(ladrao) { agir((j) => escolherLadrao(j, ladrao)); }
+function dica() { agir(usarDica); }
+
+function revelar(k) {
+    const acertou = agir((j) => responder(j, k));
+    if (acertou !== null) tocar(acertou ? som.correto : som.errado);
 }
 
-function getDescendingIndexes(arr) {
-    // Create an array of index-value objects
-    const indexValuePairs = arr.map((value, index) => ({ index, value }));
-  
-    // Sort the array in descending order by value
-    indexValuePairs.sort((a, b) => b.value - a.value);
-  
-    // Map the sorted index-value pairs to an array of the indexes
-    const sortedIndexes = indexValuePairs.map(pair => pair.index);
-  
-    return sortedIndexes;
+function revelar1(k) {
+    const acertou = agir((j) => responderRoubo(j, k));
+    if (acertou !== null) tocar(acertou ? som.correto : som.errado);
 }
 
-function revelar(reveal){
-    document.getElementById("btn-dica").style.display = "none";
-    
-    if(reveal == correta[log]){
-        correto.play();
-        pontos[counter1-1] = pontos[counter1-1] + pont[log];
+function certo() { if (agir(acertoApresentador)) tocar(som.correto); }
+function desisti() { if (agir(desistir)) tocar(som.errado); }
 
-        var div = document.getElementById("botaoresposta" + reveal);
-        div.style.backgroundColor = "green";
+const RUFAR_SEGUNDOS = 1.5;
+
+function vai() {
+    if (!jogo || suspense) return;
+    if (jogo.round === ROUND_FINAL && jogo.revelados < jogo.nomes.length) {
+        suspense = true;
+        somRufar(RUFAR_SEGUNDOS);
+        setTimeout(() => {
+            suspense = false;
+            if (agir(avancar) === 'campeao') soltarConfete($('confete'));
+        }, RUFAR_SEGUNDOS * 1000);
+        return;
     }
-    else{
-        errado.play();
+    agir(avancar);
+}
 
-        var div = document.getElementById("botaoresposta1" + reveal);
-        div.style.backgroundColor = "red";
+function passa() { agir(voltar); }
 
-        var div = document.getElementById("options");
-        div.style.display = "none";
-    
-        var div = document.getElementById("opcoes");
-        div.style.display = "grid";
+// ---------- Roleta dentro do jogo (roubo e sorteio de quem começa)
 
-        counter = 0
+const roletaJogo = criarRoleta($('roleta-canvas'), { aoTique: somTique });
+const roleta = { modo: null, candidatos: [], fora: new Set() };
 
-        while (counter < numpl){
-            var div = document.getElementById("pl" + counter)
-            document.getElementById("pl" + counter).innerHTML = jogadores[counter];
+const ativosNaRoleta = () => roleta.candidatos.filter((i) => !roleta.fora.has(i));
 
-            div.style.display = "block";
+function abrirRoleta(modo) {
+    if (!jogo || suspense) return;
+    if (modo === 'roubo' && !(jogo.aberta && jogo.fase === 'roubo')) return;
+    roleta.modo = modo;
+    roleta.candidatos = modo === 'roubo' ? candidatosAoRoubo(jogo) : jogo.nomes.map((_, i) => i);
+    roleta.fora = new Set();
+    $('roleta-titulo').textContent = modo === 'roubo' ? 'Quem vai roubar?' : 'Quem começa?';
+    const lista = $('roleta-nomes');
+    lista.replaceChildren();
+    for (const i of roleta.candidatos) {
+        const b = criar('button', 'btnpl1', lista, jogo.nomes[i]);
+        b.dataset.jogador = i;
+        b.addEventListener('click', () => alternarNaRoleta(i));
+    }
+    $('roleta-jogo').hidden = false;
+    atualizarRoleta();
+}
 
-            counter++;
+function atualizarRoleta() {
+    roletaJogo.definirNomes(ativosNaRoleta().map((i) => jogo.nomes[i]));
+    for (const b of $('roleta-nomes').children) b.classList.toggle('fora', roleta.fora.has(Number(b.dataset.jogador)));
+    $('roleta-girar').disabled = ativosNaRoleta().length === 0;
+}
+
+function alternarNaRoleta(i) {
+    if (roletaJogo.girando) return;
+    if (roleta.fora.has(i)) roleta.fora.delete(i);
+    else roleta.fora.add(i);
+    atualizarRoleta();
+}
+
+async function girarRoletaDoJogo() {
+    const ativos = ativosNaRoleta();
+    if (ativos.length === 0 || roletaJogo.girando) return;
+    $('roleta-cancelar').disabled = true;
+    const sorteado = ativos.length === 1 ? 0 : await roletaJogo.girar(); // um só: vai direto
+    $('roleta-cancelar').disabled = false;
+    const modo = roleta.modo;
+    fecharRoleta();
+    if (sorteado === null) return;
+    if (modo === 'roubo') agir((j) => escolherLadrao(j, ativos[sorteado]));
+    else agir((j) => definirVez(j, ativos[sorteado]));
+}
+
+function fecharRoleta() {
+    if (roletaJogo.girando) return;
+    $('roleta-jogo').hidden = true;
+    roleta.modo = null;
+}
+
+// ---------- Tela de abertura
+
+let pacoteEscolhido = PACOTE_INICIAL;
+let confirmandoNova = false;
+
+function adicionarCampoJogador() {
+    const lista = $('lista-jogadores');
+    const input = criar('input', 'campo-jogador', lista);
+    input.type = 'text';
+    input.maxLength = 30;
+    input.placeholder = `Jogador ${lista.children.length}`;
+}
+
+function mudarJogadores(delta) {
+    const lista = $('lista-jogadores');
+    if (delta > 0 && lista.children.length < MAX_JOGADORES) adicionarCampoJogador();
+    if (delta < 0 && lista.children.length > 1) lista.lastElementChild.remove();
+}
+
+function mostrarPacote() {
+    $('pacote-nome').textContent = pacoteEscolhido.nome;
+}
+
+function usarPacotePadrao() {
+    pacoteEscolhido = PACOTE_INICIAL;
+    mostrarPacote();
+    $('abertura-erro').textContent = '';
+}
+
+$('arquivo-pacote').addEventListener('change', (e) => {
+    const arquivo = e.target.files[0];
+    e.target.value = ''; // permite carregar o mesmo arquivo de novo depois de corrigir
+    if (!arquivo) return;
+    if (arquivo.size > 1_000_000) {
+        $('abertura-erro').textContent = 'Arquivo grande demais para um pacote de perguntas.';
+        return;
+    }
+    arquivo.text().then((texto) => {
+        let dados;
+        try { dados = JSON.parse(texto); } catch {
+            $('abertura-erro').textContent = 'O arquivo não é um JSON válido.';
+            return;
         }
+        const r = validarPacote(dados);
+        if (!r.ok) {
+            $('abertura-erro').textContent = r.erros.join(' ');
+            return;
+        }
+        pacoteEscolhido = r.pacote;
+        mostrarPacote();
+        $('abertura-erro').textContent = '';
+    }).catch(() => {
+        $('abertura-erro').textContent = 'Não consegui ler o arquivo.';
+    });
+});
 
-        var div = document.getElementById("pl" + (counter1-1))
-        div.style.display = "none";
+function baixarPacote() {
+    const blob = new Blob([JSON.stringify(pacoteEscolhido, null, 2)], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'perguntas.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function iniciarTela() {
+    historico = [];
+    montarTela();
+    desenhar();
+    $('abertura').hidden = true;
+}
+
+function continuarPartida() {
+    const salvo = lerSalvo();
+    if (!salvo) return;
+    jogo = salvo;
+    iniciarTela();
+}
+
+function comecarPartida() {
+    const segundos = Number($('segundos').value || 0);
+    if (!Number.isInteger(segundos) || segundos < 0 || segundos > 600) {
+        $('abertura-erro').textContent = 'O cronômetro precisa ser um número inteiro de 0 a 600 segundos.';
+        return;
     }
-}
-
-function test(x){
-    log1 = x;
-
-    var div = document.getElementById("options1");
-    div.style.display = "grid";
-
-    var div = document.getElementById("opcoes");
-    div.style.display = "none";
-}
-
-function dica(){
-    if (dicaGratisUsada[counter1-1] === false) {
-        dicaGratisUsada[counter1-1] = true;
-    } else {
-        pontos[counter1-1] -= (pont[log] / 2);
-    
-        document.getElementById("pontos").innerHTML = pontos[counter1-1];
-        document.getElementById("scp" + (counter1-1)).innerHTML = pontos[counter1-1];
-        document.getElementById("scpn" + (counter1-1)).innerHTML = pontos[counter1-1];
+    // Não apaga uma partida salva com um clique só.
+    if (lerSalvo() && !confirmandoNova) {
+        confirmandoNova = true;
+        $('btn-comecar').textContent = 'Apagar a partida salva e começar?';
+        return;
     }
-
-    document.getElementById("btn-dica").style.display = "none";
+    const nomes = [...$('lista-jogadores').children].map((input, i) => nomeJogador(input.value, i));
+    jogo = criarJogo(nomes, pacoteEscolhido, { segundos });
+    salvar();
+    iniciarTela();
+    if ($('sortear-inicio').checked && nomes.length > 1) abrirRoleta('inicio');
 }
 
-function revelar1(reveal){
-
-    if(reveal == correta[log]){
-        correto.play();
-        pontos[log1] = pontos[log1] + (pont[log]/2);
-
-        var div = document.getElementById("botaoresposta1" + reveal);
-        div.style.backgroundColor = "green";
+function mostrarAbertura() {
+    const salvo = lerSalvo();
+    $('continuar-box').hidden = !salvo;
+    if (salvo) {
+        $('continuar-info').textContent = `${salvo.nomes.join(', ')} · ${layoutDoRound(salvo.round).titulo}`;
     }
-    else{
-        errado.play();
-        var div = document.getElementById("botaoresposta1" + reveal);
-        div.style.backgroundColor = "red";
+    for (let i = 0; i < 3; i++) adicionarCampoJogador();
+    mostrarPacote();
+}
 
-        corresposta = correta[log];
-        var div = document.getElementById("botaoresposta1" + corresposta);
-        div.style.backgroundColor = "green";
-        pontos[log1] = pontos[log1] - (pont[log]/2);
+// ---------- Atalhos do apresentador
+
+addEventListener('keydown', (e) => {
+    if (!jogo || !$('abertura').hidden || e.target.closest('input')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        desfazer();
+        return;
     }
-}
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!$('roleta-jogo').hidden) {
+        if (e.key === 'Escape') fecharRoleta();
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); girarRoletaDoJogo(); }
+        return;
+    }
+    const k = Number(e.key);
+    if (k >= 1 && k <= 4) {
+        if (jogo.fase === 'pergunta') revelar(k);
+        else if (jogo.fase === 'resposta-roubo') revelar1(k);
+        return;
+    }
+    const atalhos = {
+        ArrowRight: vai, ArrowLeft: passa, Escape: fecha,
+        d: dica, D: dica, r: () => abrirRoleta('roubo'), R: () => abrirRoleta('roubo'),
+    };
+    if (atalhos[e.key]) {
+        e.preventDefault();
+        atalhos[e.key]();
+    }
+});
 
-function certo(){
-    correto.play();
-    pontos[counter1-1] = pontos[counter1-1] + pont[log];
-    var div = document.getElementById("options");
-    div.style.display = "grid";
-    corresposta = correta[log];
-    var div = document.getElementById("botaoresposta" + corresposta);
-        div.style.backgroundColor = "green";
-
-    var div = document.getElementById("opcoes");
-    div.style.display = "none";
-}
-function desisti(){
-    errado.play();
-    var div = document.getElementById("options");
-    div.style.display = "grid";
-    corresposta = correta[log];
-    var div = document.getElementById("botaoresposta" + corresposta);
-    div.style.backgroundColor = "green";
-
-    var div = document.getElementById("opcoes");
-    div.style.display = "none";
-}
+mostrarAbertura();
