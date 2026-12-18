@@ -17,29 +17,13 @@
             <p id="pontos"></p>
         </div>
 
-        <div class="titulos" id="titulos1">
-            <span>Geral</span>
-            <span>Letterboxd</span>
-            <span>Resident Evil</span>
-        </div>
+        <div class="titulos" id="titulos1"></div>
 
-        <div class="titulos" id="titulos2" style="left: 132.15%">
-            <span>Geral</span>
-            <span>Spotify</span>
-            <span style="font-size: 30px;">3 verdades, 1 mentira</span>
-        </div>
+        <div class="titulos" id="titulos2" style="left: 132.15%"></div>
 
-        <div class="titulos" id="titulos3" style="left: 132.15%">
-            <span>Geral</span>
-            <span>Steam</span>
-            <span>Celebridades</span>
-        </div>
+        <div class="titulos" id="titulos3" style="left: 132.15%"></div>
 
-        <div class="titulos" id="titulos4" style="left: 132.15%">
-            <span>bônus</span>
-            <span>bônus</span>
-            <span>bônus</span>
-        </div>
+        <div class="titulos" id="titulos4" style="left: 132.15%"></div>
 
         <div class="grid" id="grid1"></div>
 
@@ -99,6 +83,8 @@
                 <img class="img-btn" src="imagens/xmark-solid.png" alt="Fechar" onclick="fecha()">
                 <button id="btn-dica" class="btn-dica" onclick="dica()">Dica</button>
             </figure>
+            <div id="dobro" class="dobro" hidden>Pergunta em dobro! ×2</div>
+            <div id="cronometro" class="cronometro" hidden></div>
 
             <div class="itens">
                 <h1 id="pergunta"></h1>
@@ -121,6 +107,7 @@
                     
                     <div class="opcoes" id="opcoes">
                         <button id="acerto" class="btnpl1" onclick="certo()">Acerto</button>
+                        <button id="btn-roleta" class="btnpl1" onclick="abrirRoleta('roubo')">Roleta</button>
                         <button id="passar" class="btnpl1" onclick="desisti()">Desistir</button>
                     </div>
                 </div>
@@ -130,10 +117,50 @@
         <h1 id="round">Round 1</h1>
         <button class="passa" onclick="passa()"></button>
         <button onclick="vai()" class="vai"></button>
+
+        <div id="roleta-jogo" class="roleta-jogo" hidden>
+            <h1 id="roleta-titulo"></h1>
+            <canvas id="roleta-canvas" width="500" height="500"></canvas>
+            <div id="roleta-nomes" class="roleta-nomes"></div>
+            <div class="roleta-acoes">
+                <button id="roleta-girar" class="btnpl1" onclick="girarRoletaDoJogo()">Girar</button>
+                <button id="roleta-cancelar" class="btnpl1" onclick="fecharRoleta()">Cancelar</button>
+            </div>
+        </div>
+
+        <div id="abertura" class="abertura">
+            <h1>The Eddie's Eddie Show</h1>
+            <div id="continuar-box" class="abertura-bloco" hidden>
+                <button class="btnpl1" onclick="continuarPartida()">Continuar partida</button>
+                <p id="continuar-info"></p>
+            </div>
+            <div class="abertura-bloco">
+                <h2>Jogadores</h2>
+                <div id="lista-jogadores" class="lista-jogadores"></div>
+                <button class="btnpl1" onclick="mudarJogadores(1)">+ Jogador</button>
+                <button class="btnpl1" onclick="mudarJogadores(-1)">− Jogador</button>
+            </div>
+            <div class="abertura-bloco">
+                <h2>Perguntas: <span id="pacote-nome"></span></h2>
+                <label class="btnpl1">Carregar .json<input type="file" id="arquivo-pacote" accept=".json,application/json" hidden></label>
+                <button class="btnpl1" onclick="baixarPacote()">Baixar este pacote</button>
+                <button class="btnpl1" onclick="usarPacotePadrao()">Usar o padrão</button>
+            </div>
+            <div class="abertura-bloco">
+                <label>Cronômetro: <input type="number" id="segundos" min="0" max="600" value="0"> segundos (0 = sem cronômetro)</label>
+                <label><input type="checkbox" id="sortear-inicio"> Sortear quem começa na roleta</label>
+            </div>
+            <p id="abertura-erro" class="abertura-erro" role="alert"></p>
+            <button id="btn-comecar" class="btnpl1 btn-grande" onclick="comecarPartida()">Começar!</button>
+        </div>
+
+        <canvas id="confete" class="confete" width="1920" height="1080"></canvas>
         </div>
 
         <script src="data.js"></script>
         <script src="game.js"></script>
+        <script src="efeitos.js"></script>
+        <script src="roleta.js"></script>
         <script src="script.js"></script>
     </body>
 </html>

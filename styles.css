@@ -470,3 +470,200 @@ p{
     background-color: transparent;
     border: 5px solid black;
 }
+[hidden]{
+    display: none !important;
+}
+
+/* ---------- Pergunta em dobro e cronômetro */
+
+.dobro{
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 24px;
+    border-radius: 20px;
+    background-color: black;
+    color: #fddc70;
+    font-family: 'Rotunda';
+    font-size: 30px;
+    text-transform: uppercase;
+    box-shadow: 0 0 19px 5px rgba(255, 238, 0, 0.57) inset,
+    0 0 9px 3px rgba(255, 213, 0, 0.81),
+    0 0 1px 6px #ffee31;
+    animation: pisca-dobro 400ms ease-in-out 6 alternate;
+}
+
+@keyframes pisca-dobro{
+    from{ transform: translateX(-50%) scale(1); }
+    to{ transform: translateX(-50%) scale(1.25); }
+}
+
+.cronometro{
+    position: absolute;
+    bottom: 20px;
+    left: 40px;
+    min-width: 90px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    background-color: black;
+    color: #9dfd70;
+    font-family: 'Rotunda';
+    font-size: 40px;
+    text-align: center;
+    box-shadow: 0 0 9px 3px rgba(76, 255, 0, 0.81), 0 0 1px 6px #49ff31;
+}
+
+.cronometro.esgotado{
+    color: #ff4949;
+    box-shadow: 0 0 9px 3px rgba(255, 0, 0, 0.81), 0 0 1px 6px #ff3131;
+    animation: pisca-tempo 300ms steps(2) infinite;
+}
+
+@keyframes pisca-tempo{
+    to{ opacity: 0.3; }
+}
+
+/* ---------- Roleta dentro do jogo */
+
+.roleta-jogo{
+    position: absolute;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background-color: rgba(0, 0, 0, 0.75);
+    font-family: 'Rotunda';
+    color: white;
+}
+
+.roleta-jogo h1{
+    font-size: 60px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+}
+
+.roleta-jogo canvas{
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.roleta-nomes, .roleta-acoes{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1500px;
+}
+
+.roleta-jogo .btnpl1{
+    padding: 3px 14px;
+}
+
+.btnpl1.fora{
+    opacity: 0.35;
+    text-decoration: line-through;
+    box-shadow: none;
+}
+
+.btnpl1:disabled{
+    opacity: 0.35;
+}
+
+/* ---------- Tela de abertura */
+
+.abertura{
+    position: absolute;
+    inset: 27px 336px;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 30px;
+    overflow-y: auto;
+    border-radius: 50px;
+    background-image: url('imagens/bib.png');
+    background-size: cover;
+    box-shadow: 0 0 0 5px #000000, 0 0 0 13px #cec8c0, 0 0 0 2000px rgba(0, 0, 0, 0.6);
+    font-family: 'Rotunda';
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center;
+}
+
+.abertura h1{
+    font-size: 56px;
+    color: rgba(136, 23, 23, 0.9);
+    text-transform: uppercase;
+}
+
+.abertura h2{
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.abertura-bloco{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.abertura-bloco h2{
+    width: 100%;
+}
+
+.abertura .btnpl1{
+    padding: 3px 16px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.lista-jogadores{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.abertura input[type="text"], .abertura input[type="number"]{
+    font-family: 'Rotunda';
+    font-size: 20px;
+    padding: 6px 10px;
+    border: 3px solid black;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.abertura input[type="number"]{
+    width: 90px;
+}
+
+.abertura input[type="checkbox"]{
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+}
+
+.abertura-erro{
+    min-height: 30px;
+    color: #b00000;
+}
+
+.btn-grande{
+    font-size: 40px !important;
+    height: auto;
+    padding: 8px 40px !important;
+}
+
+.confete{
+    position: absolute;
+    inset: 0;
+    z-index: 400;
+    display: none;
+    pointer-events: none;
+}
