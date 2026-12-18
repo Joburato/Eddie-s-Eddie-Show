@@ -1,44 +1,45 @@
 # The Eddie's Eddie Show
 
-Bem-vindo ao **The Eddie's Eddie Show**! Este é um jogo de perguntas e respostas interativo (estilo *Jeopardy* ou *Show do Milhão*) desenvolvido para rodar diretamente no navegador.
-
-## 📖 Sobre o Projeto
-
-O projeto é um web app que gerencia um game show com múltiplas categorias, pontuações e rodadas. Ele permite que um apresentador ou os jogadores selecionem perguntas de um quadro, revelem respostas e contabilizem pontos para diversos participantes.
+Bem-vindo ao **The Eddie's Eddie Show**! Um jogo de perguntas e respostas estilo *Jeopardy* feito para rodar direto no navegador, sem instalar nada.
 
 ## ✨ Funcionalidades
 
-- **Quadro de Perguntas Interativo**: Seleção de perguntas com valores variados (200, 300, 400, 500).
-- **Categorias Diversas**: Inclui temas como "Geral", "Relações", "Histórias", "Verdadeiro ou Falso", "James A. Janisse", "Feitos", "Gostos" e "Bônus".
-- **Sistema de Pontuação**: Placar dinâmico para acompanhar a pontuação de múltiplos jogadores (até 15 slots de jogadores identificados no código).
-- **Múltiplos Rounds**: Suporte para diferentes fases do jogo.
-- **Controle de Jogo**: Botões para revelar respostas, atribuir acertos, erros ou desistências.
+- **4 quadros de perguntas** (200, 300, 400 e 500 pontos): Geral, Letterboxd, Resident Evil, Spotify, 3 verdades 1 mentira, Steam, Celebridades e o Round B (bônus).
+- **De 1 a 15 jogadores**, com placar entre os rounds.
+- **Dica**: a primeira de cada jogador é grátis; as seguintes custam metade do valor da pergunta.
+- **Roubo**: se o jogador da vez erra, outro pode roubar a pergunta (+50% se acertar, −50% se errar).
+- **O FINAL**: placar final revelado do último para o primeiro colocado.
+- **Roleta** (`Roleta/index.html`) para sortear quem começa.
 
-## 🛠️ Tecnologias Utilizadas
+## 🚀 Como executar
 
-- **HTML5**: Estrutura semântica do jogo.
-- **CSS3**: Estilização visual (arquivo `styles.css`).
-- **JavaScript**: Lógica do jogo, controle de pontuação e interatividade (arquivo `Script.js`).
+Abra o `index.html` no navegador. O jogo pergunta quantos jogadores e o nome de cada um.
 
-## 📂 Estrutura de Arquivos
+A tela foi desenhada em 1920×1080 e se ajusta sozinha a qualquer tamanho de janela, sem precisar de zoom. Em telas que não são 16:9, sobram faixas pretas nas bordas. Para apresentar, use tela cheia (F11).
 
-- `index.html`: Página principal da aplicação.
-- `styles.css`: Folha de estilos para o layout e design.
-- `Script.js`: Lógica de programação do jogo.
-- `imagens/`: Diretório contendo ícones e imagens dos valores das perguntas.
+## 🎮 Como jogar (apresentador)
 
-## 🚀 Como Executar
+1. Clique num quadrado para abrir a pergunta. O jogador da vez escolhe uma resposta.
+2. Se errar, escolha quem vai roubar, ou use **Acerto** (dar os pontos a quem estava na vez) ou **Desistir**.
+3. Feche a pergunta no **X**: a vez passa para o próximo jogador.
+4. Controles escondidos no canto inferior esquerdo, ao lado do "Round": o botão invisível da direita avança (placar, próximo round, O FINAL e depois revela cada colocado) e o da esquerda volta.
 
-1. Certifique-se de que todos os arquivos do projeto (HTML, CSS, JS e a pasta de imagens) estejam no mesmo diretório.
-2. Abra o arquivo `index.html` em seu navegador de preferência (Google Chrome, Firefox, Edge, etc.).
-3. Clique no botão **"começar"** para iniciar a partida.
+## 📂 Estrutura
 
-## 🎮 Como Jogar
+- `index.html` / `styles.css`: tela do jogo.
+- `data.js`: as perguntas. Cada uma tem `pergunta`, 4 `respostas`, `correta` (1 a 4) e `pontos`, na ordem dos quadrados.
+- `game.js`: regras (pontuação, dica, roubo, vez, ranking, rounds), sem mexer na tela.
+- `script.js`: liga as regras à tela.
+- `imagens/`: imagens, fontes e sons.
+- `tests/`: testes das regras e dos dados.
 
-1. Escolha uma categoria e um valor no quadro.
-2. A pergunta será exibida na tela.
-3. Revele as opções ou a resposta correta.
-4. Atribua a pontuação ao jogador que acertar clicando no botão correspondente ao jogador.
+## 🧪 Testes
+
+Precisa do Node 18 ou mais novo:
+
+```bash
+node --test
+```
 
 ---
 *Divirta-se com o The Eddie's Eddie Show!*

@@ -48,17 +48,20 @@ function reset() {
 }
 
 function togglePlayer(index) {
+    if (isSpinning) return; // mudar a roleta no meio do giro troca quem é sorteado
     players[index].selected = !players[index].selected;
     renderPlayerButtons();
 }
 
 function renderPlayerButtons() {
-    var playerButtonsHTML = "";
-    for (var i = 0; i < players.length; i++) {
-        var buttonText = players[i].selected ? "Selecionado" : "Não Selecionado";
-        playerButtonsHTML += '<button onclick="togglePlayer(' + i + ')">' + players[i].name + ' (' + buttonText + ')</button>';
-    }
-    document.getElementById("playerButtons").innerHTML = playerButtonsHTML;
+    var container = document.getElementById("playerButtons");
+    container.replaceChildren();
+    players.forEach(function (player, i) {
+        var button = document.createElement("button");
+        button.textContent = player.name + " (" + (player.selected ? "Selecionado" : "Não Selecionado") + ")";
+        button.addEventListener("click", function () { togglePlayer(i); });
+        container.append(button);
+    });
 }
 
 function spin() {
