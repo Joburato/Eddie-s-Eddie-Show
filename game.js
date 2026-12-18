@@ -6,7 +6,7 @@
 const MAX_JOGADORES = 15;
 const ROUND_FINAL = 6;
 const VERSAO_SALVO = 1;
-const PALCO = { largura: 1920, altura: 1080 }; // resolução em que o layout foi desenhado
+const PALCO = { largura: 1536, altura: 864 }; // layout original: tela 1920x1080 com zoom de 125% do Windows
 const QUADROS = 4;
 const POR_QUADRO = 12;
 const VALORES = [200, 300, 400, 500]; // uma linha de 3 quadrados para cada valor

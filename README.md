@@ -45,7 +45,7 @@ Abra o `index.html` no navegador. Na tela de abertura:
 - escolha o pacote de perguntas, o cronômetro (0 = sem) e, se quiser, sorteie na roleta quem começa;
 - se houver uma partida salva, aparece o botão **Continuar partida**.
 
-A tela foi desenhada em 1920×1080 e se ajusta sozinha a qualquer tamanho de janela, sem precisar de zoom. Em telas que não são 16:9, sobram faixas pretas nas bordas. Para apresentar, use tela cheia (F11).
+A tela foi desenhada em 1536×864 (um monitor 1920×1080 com zoom de 125%) e se ajusta sozinha a qualquer tamanho de janela, sem precisar de zoom. Em telas que não são 16:9, sobram faixas pretas nas bordas. Para apresentar, use tela cheia (F11).
 
 ## 🎮 Como jogar (apresentador)
 

@@ -32,18 +32,18 @@ html, body{
     background-color: #000;
 }
 
-/* Palco fixo de 1920x1080: o script.js escala e centraliza para caber em qualquer tela. */
+/* Palco fixo de 1536x864 (a resolução em que o layout foi desenhado): o script.js escala e centraliza para caber em qualquer tela. */
 #palco{
     position: absolute;
     left: 0;
     top: 0;
-    width: 1920px;
-    height: 1080px;
+    width: 1536px;
+    height: 864px;
     overflow: hidden;
     transform-origin: 0 0;
     background-image: url("imagens/tela1.png");
     background-repeat: no-repeat;
-    background-size: 1920px 1080px;
+    background-size: 1536px 864px;
     color: rgb(0, 0, 0);
 }
 
@@ -103,8 +103,8 @@ p{
 }
 
 .perguntas{
-    height: 1026px;
-    width: 1248px;
+    height: 821px;
+    width: 998px;
     background-image: url('imagens/bib.png');
     background-size: cover;
     z-index: 100;
@@ -576,13 +576,13 @@ p{
 
 .abertura{
     position: absolute;
-    inset: 27px 336px;
+    inset: 14px 269px;
     z-index: 300;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
-    padding: 30px;
+    gap: 12px;
+    padding: 72px 50px 20px; /* espaço em cima para o logo da Umbrella do fundo */
     overflow-y: auto;
     border-radius: 50px;
     background-image: url('imagens/bib.png');
@@ -595,17 +595,19 @@ p{
 }
 
 .abertura h1{
-    font-size: 56px;
+    font-size: 46px;
     color: rgba(136, 23, 23, 0.9);
     text-transform: uppercase;
 }
 
 .abertura h2{
-    font-size: 30px;
-    margin-bottom: 12px;
+    font-size: 28px;
+    margin-bottom: 4px;
 }
 
 .abertura-bloco{
+    width: 100%;
+    box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -630,10 +632,17 @@ p{
     gap: 10px;
 }
 
+/* campos ocupam a coluna em vez da largura natural, que estourava o painel */
+.lista-jogadores input{
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
 .abertura input[type="text"], .abertura input[type="number"]{
     font-family: 'Rotunda';
     font-size: 20px;
-    padding: 6px 10px;
+    padding: 4px 10px;
     border: 3px solid black;
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.6);
@@ -650,7 +659,7 @@ p{
 }
 
 .abertura-erro{
-    min-height: 30px;
+    min-height: 24px;
     color: #b00000;
 }
 
@@ -666,4 +675,12 @@ p{
     z-index: 400;
     display: none;
     pointer-events: none;
+}
+
+/* Nome longo no placar termina em "…" em vez de quebrar e estourar a caixa. */
+.scpl h1, .scpf h1, .scpf1 h1, .scpf2 h1, .scpf3 h1{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 6px;
 }

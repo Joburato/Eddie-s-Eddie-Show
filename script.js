@@ -135,8 +135,8 @@ function montarTela() {
 const POSICOES = {
     grid: { dir: '132.15%', centro: '32.15%', esq: '-132.15%' },
     titulos: { dir: '132.15%', centro: '32%', esq: '-132.15%' },
-    score: { dir: '2010px', centro: '760px', esq: '-1010px' },
-    scald: { dir: '2010px', centro: '618px' },
+    score: { dir: '1608px', centro: '608px', esq: '-808px' },
+    scald: { dir: '1608px', centro: '495px' },
 };
 const botao = (k) => $('botaoresposta' + k);
 const botaoRoubo = (k) => $('botaoresposta1' + k);

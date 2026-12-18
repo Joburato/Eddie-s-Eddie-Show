@@ -218,10 +218,10 @@ test('restaurar recusa partida corrompida ou de outra versão', () => {
 });
 
 test('palco: escala para caber inteiro e centraliza a sobra', () => {
-    assert.deepEqual(g.encaixarPalco(1920, 1080), { escala: 1, x: 0, y: 0 });
-    assert.deepEqual(g.encaixarPalco(1280, 720), { escala: 2 / 3, x: 0, y: 0 });
-    assert.deepEqual(g.encaixarPalco(2560, 1080), { escala: 1, x: 320, y: 0 }); // ultrawide: faixas nas laterais
-    assert.deepEqual(g.encaixarPalco(1920, 1200), { escala: 1, x: 0, y: 60 }); // 16:10: faixas em cima e embaixo
+    assert.deepEqual(g.encaixarPalco(1536, 864), { escala: 1, x: 0, y: 0 });
+    assert.deepEqual(g.encaixarPalco(1920, 1080), { escala: 1.25, x: 0, y: 0 });
+    assert.deepEqual(g.encaixarPalco(2560, 1080), { escala: 1.25, x: 320, y: 0 }); // ultrawide: faixas nas laterais
+    assert.deepEqual(g.encaixarPalco(1920, 1200), { escala: 1.25, x: 0, y: 60 }); // 16:10: faixas em cima e embaixo
 });
 
 test('roleta: o sorteado é a fatia que está sob o ponteiro', () => {
