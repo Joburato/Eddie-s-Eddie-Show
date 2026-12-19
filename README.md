@@ -1,6 +1,6 @@
-# The Eddie's Eddie Show
+# Icky Vicky Live
 
-Bem-vindo ao **The Eddie's Eddie Show**! Um jogo de perguntas e respostas estilo *Jeopardy* feito para rodar direto no navegador, sem instalar nada.
+Bem-vindo ao **Icky Vicky Live**! Um jogo de perguntas e respostas estilo *Jeopardy* feito para rodar direto no navegador, sem instalar nada.
 
 ## ✨ Funcionalidades
 
@@ -113,4 +113,4 @@ Os testes também rodam sozinhos no GitHub a cada push.
 No repositório: **Settings → Pages → Build and deployment → Deploy from a branch**, escolha a branch e a pasta `/ (root)`. O jogo fica em `https://<usuário>.github.io/Eddie-s-Eddie-Show/`.
 
 ---
-*Divirta-se com o The Eddie's Eddie Show!*
+*Divirta-se com o Icky Vicky Live!*

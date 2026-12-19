@@ -1,6 +1,26 @@
-@font-face {
-    font-family: 'Rotunda';
-    src: url('imagens/OPTIRubens-Wide.otf') format('opentype');
+/* Tema Zara Larsson ("Midnight Sun") com a vibe da aniversariante: roxo cósmico, brilhos,
+   prata cromada e letras de adesivo, mais a água iridescente e as lantejoulas do verão Y2K. */
+:root{
+    --fundo: #1c0838;
+    --texto: #f4ecff;
+    --tinta: #2a0d52;
+    --roxo: #8a3ffc;
+    --lavanda: #c9a2ff;
+    --sol: #ffd84d;
+    --aqua: #6fe3d6;
+    --lilas: #b77cf0;
+    --prata: linear-gradient(180deg, #ffffff 0%, #c9c9d6 45%, #8d8d9e 55%, #e9e9f2 100%);
+    --fonte: 'Quicksand', 'Segoe UI', Arial, sans-serif;
+    --fonte-titulo: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
+    --fonte-script: 'Pacifico', cursive;
+    /* veludo roxo com um reflexo iridescente por cima */
+    --painel: linear-gradient(rgba(20, 6, 45, 0.25), rgba(20, 6, 45, 0.25)), url("imagens/bib.png");
+    --botao: linear-gradient(rgba(20, 6, 45, 0.4), rgba(20, 6, 45, 0.4)), url("imagens/back.png");
+    --contorno: 0 2px 0 #1c0838, 0 0 6px rgba(28, 8, 56, 0.95), 0 0 2px #1c0838;
+    --brilho-rosa: 0 0 0 3px var(--lavanda), 0 0 0 6px #fff, 0 0 18px 6px rgba(201, 162, 255, 0.7);
+    --brilho-sol: 0 0 0 3px #fff, 0 0 0 6px var(--sol), 0 0 18px 6px rgba(255, 216, 77, 0.55);
+    --brilho-lilas: 0 0 0 3px #fff, 0 0 0 6px var(--aqua), 0 0 18px 6px rgba(111, 227, 214, 0.5);
+    --borda-painel: 0 0 0 6px var(--lavanda), 0 0 0 10px #fff, 0 0 40px 16px rgba(138, 63, 252, 0.6);
 }
 
 *{
@@ -29,7 +49,7 @@ img {
 html, body{
     height: 100%;
     overflow: hidden;
-    background-color: #000;
+    background-color: var(--fundo);
 }
 
 /* Palco fixo de 1536x864 (a resolução em que o layout foi desenhado): o script.js escala e centraliza para caber em qualquer tela. */
@@ -76,7 +96,7 @@ html, body{
     padding-top: 5px;
     font-size: 30px;
     text-align: center;
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     color: rgb(0, 0, 0);
     font-weight: bold;
 }
@@ -105,21 +125,20 @@ p{
 .perguntas{
     height: 821px;
     width: 998px;
-    background-image: url('imagens/bib.png');
+    background-image: var(--painel);
     background-size: cover;
     z-index: 100;
     position: fixed;
     right: 35px;
     transition: top 500ms;
     border-radius: 50px;
-    box-shadow: 0 0 0 5px #000000,
-            0 0 0 13px #cec8c0;
+    box-shadow: var(--borda-painel);
 }
 
 .itens{
     font-size: 25px;
     text-align: center;
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-weight: bold;
 }
 
@@ -140,15 +159,14 @@ p{
     border-radius: 5px;
     height: 40px;
     padding: 3px;
-    background-image: url("imagens/back.png");
+    background-image: var(--botao);
     background-size: cover;
-    font-family: 'Rotunda';
-    color: black;
+    font-family: var(--fonte);
+    color: #fff;
     font-weight: bolder;
     text-align: center;
     font-size: 30px;
-    box-shadow: 0 0 0 5px #000000,
-            0 0 0 13px #cec8c0;
+    box-shadow: var(--borda-painel);
 }
 
 .score{
@@ -156,16 +174,15 @@ p{
     position: fixed;
     border-radius: 25px;
     text-align: center;
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-weight: bolder;
     left: 608px;
     top: 200px;
     width: 50%;
     height: 70%;
     transition: left 500ms;
-    background-image: url("imagens/bib.png");
-    box-shadow: 0 0 0 5px #000000,
-            0 0 0 13px #cec8c0;
+    background-image: var(--painel);
+    box-shadow: var(--borda-painel);
 
 }
 
@@ -184,33 +201,29 @@ p{
 .scpl{
     display: none;
     width: 200px;
-    background-color: rgba(112, 176, 255, 0.259);
+    background-color: rgba(138, 63, 252, 0.15);
     height: 80px;
     background-size: cover;
-    font-family: 'Rotunda';
-    color: black;
+    font-family: var(--fonte);
+    color: var(--texto);
     font-weight: bolder;
     text-align: center;
     font-size: 20px;
-    box-shadow: 0 0 0 1px #645febd5;
+    box-shadow: 0 0 0 1px var(--roxo);
 }
 
 .btnpl1{
     border-radius: 5px;
     height: 40px;
     padding: 3px;
-    background-image: url("imagens/back.png");
+    background-image: var(--botao);
     background-size: cover;
-    font-family: 'Rotunda';
-    color: black;
+    font-family: var(--fonte);
+    color: #fff;
     font-weight: bolder;
     text-align: center;
     font-size: 30px;
-    box-shadow: 0 0 19px 6px rgba(41,215,57,0.57) inset,
-            0 0 7px 1px #18e31f,
-            0 0 6px 6px #dce7ee,
-            0 0 1px 10px #31ff44,
-            0 0 19px 19px rgba(41,215,62,0.38);
+    box-shadow: var(--brilho-rosa);
 }
 
 #res{
@@ -218,34 +231,26 @@ p{
     text-transform: uppercase;
     width: 80%;
     background-color: rgba(255, 255, 255, 0.171);
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-weight: bold;
     color: rgb(255, 255, 255);
     border-radius: 10px;
-    box-shadow: 0 0 19px 6px rgba(41,73,215,0.55) inset,
-            0 0 7px 1px #1894e3,
-            0 0 6px 6px #dce7ee,
-            0 0 1px 10px #3158ff,
-            0 0 19px 19px rgba(41,73,215,0.38);
+    box-shadow: var(--brilho-lilas);
 }
 
 
 .resposta, .resposta1{
-    background-image: url("imagens/back.png");
+    background-image: var(--botao);
     background-size: cover;
     width: 280px;
     height: 80px;
     font-size: 40px;
     border-radius: 20px;
-    background-color: black;
-    color: #9dfd70;
-    font-family: 'Rotunda';
+    background-color: var(--roxo);
+    color: #fff;
+    font-family: var(--fonte);
     font-weight: bolder;
-    box-shadow: 0 0 19px 5px rgba(0,255,1,0.57) inset,
-    0 0 9px 3px rgba(76,255,0,0.81),
-    0 0 6px 9px #dce7ee,
-    0 0 1px 12px #49ff31,
-    0 0 23px 18px rgba(53,255,0,0.36);
+    box-shadow: var(--brilho-rosa);
 }
 
 
@@ -256,7 +261,7 @@ p{
 #round{
     position: absolute;
     left: 40px;
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-weight: bolder;
     font-size: 96px;
     bottom: 25px;
@@ -304,10 +309,11 @@ p{
     transition: left 500ms;
     text-transform: uppercase;
     text-align: center;
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-weight: bold;
     font-size: 35px;
-    color: rgba(136, 23, 23, 0.856);
+    color: #fff;
+    text-shadow: 0 0 12px var(--roxo), 2px 2px 0 var(--texto);
 }
 
 .img-btn{
@@ -324,18 +330,14 @@ p{
     border-radius: 5px;
     height: 40px;
     padding: 3px;
-    background-image: url("imagens/back.png");
+    background-image: var(--botao);
     background-size: cover;
-    font-family: 'Rotunda';
-    color: black;
+    font-family: var(--fonte);
+    color: var(--texto);
     font-weight: bolder;
     text-align: center;
     font-size: 25px;
-    box-shadow: 0 0 19px 6px rgba(215, 183, 41, 0.57) inset,
-            0 0 7px 1px #e3b218,
-            0 0 6px 6px #dce7ee,
-            0 0 1px 10px #ffd031,
-            0 0 19px 19px rgba(215, 177, 41, 0.38);
+    box-shadow: var(--brilho-sol);
 }
 
 .scoref{
@@ -350,13 +352,12 @@ p{
     width: 65%;
     height: 90%;
     text-align: center;
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-weight: bolder;
     font-size: 50px;
-    background-image: url("imagens/bib.png");
+    background-image: var(--painel);
     background-size: cover;
-    box-shadow: 0 0 0 5px #000000,
-            0 0 0 13px #cec8c0;
+    box-shadow: var(--borda-painel);
 
 }
 
@@ -381,68 +382,57 @@ p{
     justify-content: space-between;
     align-items: center;
     width: 400px;
-    background-color: rgba(112, 255, 121, 0.259);
+    background-color: rgba(179, 136, 255, 0.2);
     height: 20px;
     background-size: cover;
-    font-family: 'Rotunda';
-    color: black;
+    font-family: var(--fonte);
+    color: var(--texto);
     font-weight: bolder;
     text-align: center;
     font-size: 20px;
-    box-shadow: 0 0 0 1px #5feb76d5;
+    box-shadow: 0 0 0 1px var(--lilas);
 }
 
 .scpf1{
     transition: opacity 600ms;
     opacity: 0;
-    background-image: url("imagens/back.png");
+    background-image: linear-gradient(135deg, #fff3b0 0%, var(--sol) 100%);
     background-size: cover;
     width: 280px;
     height: 100px;
     font-size: 30px;
     border-radius: 20px;
-    background-color: black;
-    color: #fddc70;
-    font-family: 'Rotunda';
+    background-color: var(--sol);
+    color: var(--tinta);
+    font-family: var(--fonte);
     font-weight: bolder;
-    box-shadow: 0 0 19px 5px rgba(255, 238, 0, 0.57) inset,
-    0 0 9px 3px rgba(255, 213, 0, 0.81),
-    0 0 6px 9px #dce7ee,
-    0 0 1px 12px #ffee31,
-    0 0 23px 18px rgba(255, 221, 0, 0.36);
+    box-shadow: var(--brilho-sol);
 
 }
 
 .scpf2, .scpf3{
     transition: opacity 600ms;
     opacity: 0;
-    background-image: url("imagens/back.png");
+    background-image: var(--botao);
     background-size: cover;
     width: 200px;
     height: 80px;
     font-size: 20px;
     border-radius: 20px;
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-weight: bolder;
 }
 
 .scpf2{
-    color: #70dcfd;
-    box-shadow: 0 0 19px 5px rgba(0, 255, 234, 0.57) inset,
-    0 0 9px 3px rgba(0, 208, 255, 0.81),
-    0 0 6px 9px #dce7ee,
-    0 0 1px 12px #31ffff,
-    0 0 23px 18px rgba(0, 255, 234, 0.36);
+    color: #fff;
+    background-image: linear-gradient(135deg, var(--lilas) 0%, #19b5c9 100%);
+    box-shadow: var(--brilho-lilas);
 
 }
 
 .scpf3{
-    color: #ff4949;
-    box-shadow: 0 0 19px 5px rgba(195, 0, 0, 0.57) inset,
-    0 0 9px 3px rgba(255, 0, 0, 0.81),
-    0 0 6px 9px #dce7ee,
-    0 0 1px 12px #ff3131,
-    0 0 23px 18px rgba(255, 0, 0, 0.36);
+    color: #fff;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--aqua), 0 0 24px 10px rgba(201, 162, 255, 0.55);
 
 }
 
@@ -463,12 +453,14 @@ p{
     width: 450px;
     height: 220px;
     color: rgb(0, 0, 0);
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-size: 30px;
     font-weight: bold;
     border-radius: 40px;
     background-color: transparent;
-    border: 5px solid black;
+    border: 5px solid var(--roxo);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--texto);
 }
 [hidden]{
     display: none !important;
@@ -483,14 +475,12 @@ p{
     transform: translateX(-50%);
     padding: 4px 24px;
     border-radius: 20px;
-    background-color: black;
-    color: #fddc70;
-    font-family: 'Rotunda';
+    background-color: var(--sol);
+    color: var(--tinta);
+    font-family: var(--fonte);
     font-size: 30px;
     text-transform: uppercase;
-    box-shadow: 0 0 19px 5px rgba(255, 238, 0, 0.57) inset,
-    0 0 9px 3px rgba(255, 213, 0, 0.81),
-    0 0 1px 6px #ffee31;
+    box-shadow: var(--brilho-sol);
     animation: pisca-dobro 400ms ease-in-out 6 alternate;
 }
 
@@ -506,17 +496,18 @@ p{
     min-width: 90px;
     padding: 4px 12px;
     border-radius: 10px;
-    background-color: black;
-    color: #9dfd70;
-    font-family: 'Rotunda';
+    background-color: var(--tinta);
+    color: #fff;
+    font-family: var(--fonte);
     font-size: 40px;
     text-align: center;
-    box-shadow: 0 0 9px 3px rgba(76, 255, 0, 0.81), 0 0 1px 6px #49ff31;
+    box-shadow: var(--brilho-rosa);
 }
 
 .cronometro.esgotado{
-    color: #ff4949;
-    box-shadow: 0 0 9px 3px rgba(255, 0, 0, 0.81), 0 0 1px 6px #ff3131;
+    color: #fff;
+    background-color: var(--aqua);
+    box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--aqua), 0 0 24px 10px rgba(201, 162, 255, 0.7);
     animation: pisca-tempo 300ms steps(2) infinite;
 }
 
@@ -535,8 +526,8 @@ p{
     align-items: center;
     justify-content: center;
     gap: 20px;
-    background-color: rgba(0, 0, 0, 0.75);
-    font-family: 'Rotunda';
+    background-color: rgba(28, 8, 56, 0.88);
+    font-family: var(--fonte);
     color: white;
 }
 
@@ -547,7 +538,7 @@ p{
 
 .roleta-jogo canvas{
     border-radius: 50%;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 0 6px #fff, 0 0 40px 12px rgba(138, 63, 252, 0.7);
 }
 
 .roleta-nomes, .roleta-acoes{
@@ -585,10 +576,10 @@ p{
     padding: 72px 50px 20px; /* espaço em cima para o logo da Umbrella do fundo */
     overflow-y: auto;
     border-radius: 50px;
-    background-image: url('imagens/bib.png');
+    background-image: var(--painel);
     background-size: cover;
-    box-shadow: 0 0 0 5px #000000, 0 0 0 13px #cec8c0, 0 0 0 2000px rgba(0, 0, 0, 0.6);
-    font-family: 'Rotunda';
+    box-shadow: var(--borda-painel), 0 0 0 2000px rgba(28, 8, 56, 0.7);
+    font-family: var(--fonte);
     font-weight: bold;
     font-size: 24px;
     text-align: center;
@@ -596,7 +587,7 @@ p{
 
 .abertura h1{
     font-size: 46px;
-    color: rgba(136, 23, 23, 0.9);
+    color: var(--roxo);
     text-transform: uppercase;
 }
 
@@ -640,10 +631,10 @@ p{
 }
 
 .abertura input[type="text"], .abertura input[type="number"]{
-    font-family: 'Rotunda';
+    font-family: var(--fonte);
     font-size: 20px;
     padding: 4px 10px;
-    border: 3px solid black;
+    border: 3px solid var(--roxo);
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.6);
 }
@@ -661,7 +652,7 @@ p{
 .abertura-erro{
     min-height: 24px;
     font-size: 20px;
-    color: #b00000;
+    color: var(--lavanda);
 }
 
 .btn-grande{
@@ -695,4 +686,248 @@ p{
     overflow: hidden;
     text-overflow: ellipsis;
     padding: 0 6px;
+}
+
+/* ---------- Tema Zara Larsson: títulos, logo, quadrados e setas */
+
+#round, .titulos, #pergunta, #conclu, .scoref, .score h1, .abertura h1, .roleta-jogo h1, .pontos{
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+}
+
+#round, .pontos, .itens, .score, .scoref, .abertura, .roleta-jogo, #pergunta{
+    color: var(--texto);
+}
+
+/* letra de adesivo: branca, contorno roxo grosso e sombra lavanda */
+.titulos, #round, .abertura h1, .roleta-jogo h1, .score h1{
+    color: #fff;
+    -webkit-text-stroke: 8px var(--roxo);
+    paint-order: stroke fill;
+    text-shadow: 3px 4px 0 var(--lavanda), 0 0 16px rgba(201, 162, 255, 0.7);
+}
+
+/* centralizado no painel do tela1.png (x 26 a 442) */
+#round{
+    left: 26px;
+    width: 416px;
+    text-align: center;
+    font-size: 72px;
+    bottom: 100px;
+}
+
+/* nomes das categorias dentro do hibisco de cada coluna: até 3 linhas na largura da flor */
+.titulos{
+    top: 40px;
+    font-size: 26px;
+    line-height: 1.05;
+}
+
+.titulos span{
+    justify-self: center;
+    width: 165px;
+    height: 135px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#pergunta{
+    font-size: 42px;
+}
+
+.p11{
+    cursor: pointer;
+}
+
+.botaoresposta{
+    border-color: var(--lavanda);
+    color: var(--texto);
+}
+
+/* setas de trocar o round, antes desenhadas no fundo */
+.passa, .vai{
+    opacity: 1;
+    bottom: 14px;
+    border-radius: 25px;
+    background-image: var(--botao);
+    color: #fff;
+    font-size: 30px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: var(--brilho-rosa);
+}
+
+/* o X de fechar é preto no PNG; no painel roxo ele precisa ser claro */
+.img-btn{
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* pódio final: nome e pontos empilhados e centralizados dentro da caixa */
+.scpf1, .scpf2, .scpf3{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 6px 16px;
+}
+
+.scpf1{
+    width: 400px;
+    height: 130px;
+}
+
+.scpf2, .scpf3{
+    width: 300px;
+    height: 105px;
+}
+
+.scpf1 h1, .scpf2 h1, .scpf3 h1{
+    max-width: 100%;
+    line-height: 1.15;
+}
+
+.scpf1 h1{ font-size: 46px; }
+.scpf1 p{ font-size: 32px; line-height: 1; }
+.scpf2 h1, .scpf3 h1{ font-size: 34px; }
+.scpf2 p, .scpf3 p{ font-size: 26px; line-height: 1; }
+
+/* ---------- Legibilidade: os fundos são maximalistas, então todo texto ganha base escura ou contorno */
+
+#pergunta, .abertura, .abertura h2, .score h1, .scoref, .roleta-jogo h1, .itens{
+    text-shadow: var(--contorno);
+}
+
+#pergunta{
+    font-size: 46px;
+    line-height: 1.15;
+    padding: 0 30px;
+}
+
+/* nome da categoria por cima do hibisco: sem fundo, letra branca com contorno roxo */
+.titulos{
+    grid-auto-rows: 135px;
+}
+
+.titulos span{
+    align-self: center;
+    width: auto;
+    height: auto;
+    max-width: 185px;
+    -webkit-text-stroke: 7px #5a17b8;
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 #2a0d52;
+}
+
+/* jogador da vez: mesmo vidro das respostas e do placar, dentro do painel claro */
+.pontos{
+    box-sizing: border-box;
+    height: auto;
+    padding: 12px 16px;
+    border-radius: 26px;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 3px var(--lavanda);
+    color: #fff;
+    text-shadow: var(--contorno);
+}
+
+.pontos h1{
+    font-size: 40px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pontos p{
+    font-size: 38px;
+    line-height: 1.1;
+    color: var(--sol);
+}
+
+#round{
+    color: #fff;
+    -webkit-text-stroke: 8px #1c0838;
+    paint-order: stroke fill;
+    text-shadow: 0 4px 0 #1c0838;
+}
+
+/* respostas: vidro (10% branco + desfoque do fundo); 30px para caber as respostas longas */
+.botaoresposta{
+    padding: 0 24px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    text-shadow: var(--contorno);
+}
+
+/* botões crescem com o texto em vez de quebrar linha para fora */
+.btnpl1{
+    height: auto;
+    min-height: 40px;
+    padding: 4px 18px;
+    white-space: nowrap;
+    text-shadow: var(--contorno);
+}
+
+.opcoes{
+    grid-template-columns: repeat(5, auto);
+    gap: 24px;
+}
+
+/* placar entre rodadas */
+.scpl{
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 2px var(--lavanda);
+    color: #fff;
+    text-shadow: var(--contorno);
+}
+
+.scpl h1{
+    font-size: 26px;
+}
+
+.scpl p{
+    font-size: 32px;
+    color: var(--sol);
+}
+
+/* campos da abertura: fundo quase branco e letra escura */
+.abertura input[type="text"], .abertura input[type="number"]{
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--tinta);
+    font-weight: 700;
+}
+
+.abertura input::placeholder{
+    color: #6b5a8a;
+}
+
+/* o cartão do jogador fica dentro da moldura do painel do tela1.png (x 26 a 442) */
+.pontos{
+    left: 50px;
+    width: 368px;
+}
+
+.pontos h1{
+    font-size: 44px;
+}
+
+/* botões "roubar" com o nome de cada jogador: mesmo ajuste dos demais */
+.btnpl{
+    height: auto;
+    min-height: 40px;
+    padding: 4px 18px;
+    white-space: nowrap;
+    text-shadow: var(--contorno);
+    color: #fff;
 }

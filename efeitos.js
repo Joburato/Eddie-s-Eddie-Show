@@ -62,7 +62,7 @@ function somTempoEsgotado() {
 // Confete caindo sobre o palco por alguns segundos, nas cores neon dos placares.
 function soltarConfete(canvas, segundos = 5) {
     const ctx = canvas.getContext('2d');
-    const cores = ['#fddc70', '#70dcfd', '#ff4949', '#9dfd70', '#ffffff', '#ff8ad8'];
+    const cores = ['#8a3ffc', '#c9a2ff', '#ffffff', '#d4d4de', '#6fe3d6', '#ffd84d'];
     const pedacos = Array.from({ length: 220 }, () => ({
         x: Math.random() * canvas.width,
         y: -Math.random() * canvas.height * 0.6,

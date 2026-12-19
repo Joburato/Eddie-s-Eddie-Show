@@ -1,11 +1,11 @@
 'use strict';
 // Roleta em canvas, usada no jogo (roubo e sorteio de quem começa) e na página Roleta/.
 
-// Paleta arco-íris original: cada fatia recebe uma cor espaçada no círculo de cores.
+// Paleta do tema Zara Larsson, alternando as cores fatia a fatia.
 function corDaFatia(i, n) {
-    const f = (Math.PI * 2) / n;
-    const canal = (desvio) => Math.round(Math.sin(f * i + desvio) * 127 + 128).toString(16).padStart(2, '0');
-    return '#' + canal(2) + canal(0) + canal(4);
+    const cores = ['#8a3ffc', '#2e0f5e', '#b77cf0', '#5a17b8', '#1fa89a', '#6b2fd6'];
+    // quando sobra 1 fatia no ciclo, a última encostaria na primeira com a mesma cor
+    return cores[(i === n - 1 && n % cores.length === 1 && n > 1) ? 2 : i % cores.length];
 }
 
 // Índice da fatia sob o ponteiro (no topo do círculo) com a roleta girada `angulo` radianos.
@@ -31,7 +31,7 @@ function criarRoleta(canvas, { aoTique = () => {} } = {}) {
 
     function textoVencedor(nome) {
         ctx.save();
-        ctx.font = 'bold 40px Arial';
+        ctx.font = '700 40px Fredoka, Arial';
         const largura = ctx.measureText(nome).width;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.fillRect(centro - largura / 2 - 20, centro - 30, largura + 40, 50);
@@ -42,7 +42,7 @@ function criarRoleta(canvas, { aoTique = () => {} } = {}) {
 
     function desenhar(vencedor = null) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = 'black';
+        ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 2;
         const arco = (Math.PI * 2) / nomes.length;
         nomes.forEach((nome, i) => {
@@ -56,9 +56,13 @@ function criarRoleta(canvas, { aoTique = () => {} } = {}) {
             ctx.fill();
             ctx.save();
             ctx.fillStyle = 'white';
-            ctx.font = 'bold 15px Arial';
-            ctx.translate(centro + Math.cos(a + arco / 2) * (raio - 40), centro + Math.sin(a + arco / 2) * (raio - 40));
+            ctx.font = '700 30px Fredoka, Arial';
+            ctx.lineWidth = 6;
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#1c0838';
+            ctx.translate(centro + Math.cos(a + arco / 2) * (raio - 45), centro + Math.sin(a + arco / 2) * (raio - 45));
             ctx.rotate(a + arco / 2 + Math.PI / 2);
+            ctx.strokeText(nome, -ctx.measureText(nome).width / 2, 0);
             ctx.fillText(nome, -ctx.measureText(nome).width / 2, 0);
             ctx.restore();
         });
@@ -68,7 +72,7 @@ function criarRoleta(canvas, { aoTique = () => {} } = {}) {
         ctx.lineTo(centro - 10, 40);
         ctx.lineTo(centro + 10, 40);
         ctx.closePath();
-        ctx.fillStyle = 'red';
+        ctx.fillStyle = '#ffffff';
         ctx.fill();
         if (vencedor !== null) textoVencedor(nomes[vencedor]);
     }

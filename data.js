@@ -2,7 +2,7 @@
 // 4 quadros com 3 categorias cada; 48 perguntas na ordem dos quadrados (da esquerda para a direita, linha a linha);
 // correta = número da resposta certa (1 a 4); pontos = 200, 300, 400 ou 500 conforme a linha.
 const PACOTE_PADRAO = {
-    nome: "The Eddie's Eddie Show",
+    nome: "Icky Vicky Live",
     categorias: [
         ["Geral", "Letterboxd", "Resident Evil"],
         ["Geral", "Spotify", "3 verdades, 1 mentira"],

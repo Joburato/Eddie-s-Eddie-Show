@@ -89,7 +89,9 @@ function montarTela() {
         div.replaceChildren();
         for (const nome of nomes) {
             const span = criar('span', '', div, nome);
-            if (nome.length > 14) span.style.fontSize = '30px'; // nomes longos, como "3 verdades, 1 mentira"
+            // a palavra mais longa tem que caber inteira na largura do hibisco (165px, ~0.7em por letra maiúscula)
+            const maior = Math.max(...nome.split(/\s+/).map((p) => p.length));
+            span.style.fontSize = Math.min(30, Math.floor(165 / (maior * 0.7))) + 'px';
         }
     });
 

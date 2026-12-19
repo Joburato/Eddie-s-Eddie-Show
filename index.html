@@ -3,9 +3,12 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>The Eddie's Eddie Show</title>
+        <title>Icky Vicky Live</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&family=Quicksand:wght@600;700&display=swap">
         <link rel="stylesheet" href="styles.css">
-        <link rel="icon" href="imagens/icon.png">
+        <link rel="icon" href="imagens/icon.svg">
     </head>
 
     <body>
@@ -115,8 +118,8 @@
         </div>
 
         <h1 id="round">Round 1</h1>
-        <button class="passa" onclick="passa()"></button>
-        <button onclick="vai()" class="vai"></button>
+        <button class="passa" onclick="passa()" aria-label="Round anterior">←</button>
+        <button onclick="vai()" class="vai" aria-label="Próximo round">→</button>
 
         <div id="roleta-jogo" class="roleta-jogo" hidden>
             <h1 id="roleta-titulo"></h1>
@@ -129,7 +132,7 @@
         </div>
 
         <div id="abertura" class="abertura">
-            <h1>The Eddie's Eddie Show</h1>
+            <h1>Icky Vicky Live</h1>
             <div id="continuar-box" class="abertura-bloco" hidden>
                 <button class="btnpl1" onclick="continuarPartida()">Continuar partida</button>
                 <p id="continuar-info"></p>
