@@ -6,7 +6,7 @@ const r = require('../roleta.js');
 
 const PACOTE = g.validarPacote(PACOTE_PADRAO).pacote;
 // Os testes de jogada respondem por posição (ex.: "a 3 é a certa"); fixa as posições para não depender do conteúdo do data.js.
-const CORRETAS_DOS_TESTES = [3,4,2,3,2,1,4,1,2,1,2,3, 3,4,1,2,2,1,1,1,4,4,3,2, 1,2,2,4,1,2,2,4,1,1,3,1, 4,4,3,3,2,4,2,4,2,3,2,2];
+const CORRETAS_DOS_TESTES = [3,4,2,3,2,1,4,1,2,1,2,3, 3,4,1,2,2,1,1,1,4,4,3,2, 1,2,2,4,1,2,2,4,1,1,3,1];
 PACOTE.perguntas.forEach((q, i) => { q.correta = CORRETAS_DOS_TESTES[i]; });
 const SEM_DOBRO = { dobros: [] };
 const copia = (x) => JSON.parse(JSON.stringify(x));
@@ -18,10 +18,10 @@ const novoJogo = (n = 3, opcoes = SEM_DOBRO) => {
     return jogo;
 };
 
-test('pacote padrão: válido, 48 perguntas e categorias dos 4 quadros', () => {
+test('pacote padrão: válido, 36 perguntas e categorias dos 3 quadros', () => {
     const v = g.validarPacote(PACOTE_PADRAO);
     assert.equal(v.ok, true, v.erros?.join(' '));
-    assert.equal(PACOTE.perguntas.length, 48);
+    assert.equal(PACOTE.perguntas.length, 36);
     assert.deepEqual(PACOTE.categorias[1], ['Geral', 'Filmes', 'Gatos']);
 });
 
@@ -132,7 +132,7 @@ test('dica: primeira grátis por jogador, depois custa metade; uma por pergunta'
 
 test('pergunta em dobro: acerto, roubo e dica usam o valor dobrado', () => {
     const dobros = g.sortearDobros(() => 0.5);
-    assert.deepEqual(dobros, [6, 18, 30, 42], 'um por quadro');
+    assert.deepEqual(dobros, [6, 18, 30], 'um por quadro');
 
     const jogo = novoJogo(3, { dobros: [0] });
     assert.equal(g.ehDobro(jogo, 0), true);
@@ -178,17 +178,19 @@ test('rounds: avança até O FINAL, revela um colocado por vez e avisa o campeã
 test('layout: cada painel entra pela direita, fica no centro um round e sai pela esquerda', () => {
     assert.deepEqual(g.layoutDoRound(0).lados, {
         grid1: 'centro', titulos1: 'centro', score: 'dir', grid2: 'dir', titulos2: 'dir', score2: 'dir',
-        grid3: 'dir', titulos3: 'dir', grid4: 'dir', titulos4: 'dir', scald: 'dir',
+        grid3: 'dir', titulos3: 'dir', scald: 'dir',
     });
-    const r5 = g.layoutDoRound(5);
-    assert.equal(r5.titulo, 'Round B');
-    assert.equal(r5.lados.grid3, 'esq');
-    assert.equal(r5.lados.grid4, 'centro');
-    assert.equal(g.layoutDoRound(g.ROUND_FINAL).lados.scald, 'centro');
+    const r4 = g.layoutDoRound(4);
+    assert.equal(r4.titulo, 'Round 3');
+    assert.equal(r4.lados.grid3, 'centro');
+    const fim = g.layoutDoRound(g.ROUND_FINAL);
+    assert.equal(fim.titulo, 'O FINAL');
+    assert.equal(fim.lados.grid3, 'esq');
+    assert.equal(fim.lados.scald, 'centro');
 });
 
 test('salvar e restaurar devolvem a mesma partida', () => {
-    const jogo = novoJogo(3, { dobros: [5, 17, 29, 41], segundos: 30 });
+    const jogo = novoJogo(3, { dobros: [5, 17, 29], segundos: 30 });
     g.responder(jogo, 1);
     g.escolherLadrao(jogo, 2);
     const volta = g.restaurar(g.serializar(jogo));
@@ -265,7 +267,7 @@ test('pergunta de escrever: confere sem maiúsculas/acentos, roubo por texto e p
     assert.equal(g.ehEscrita(v.pacote.perguntas[0]), true);
     assert.equal(g.ehEscrita(v.pacote.perguntas[2]), false);
 
-    const jogo = g.criarJogo(['A', 'B'], v.pacote, { dobros: [47, 47, 47, 47] });
+    const jogo = g.criarJogo(['A', 'B'], v.pacote, { dobros: [35, 35, 35] });
     g.abrirPergunta(jogo, 0);
     assert.equal(g.responder(jogo, '  coriolanus   SNÓW '), true);
     assert.equal(jogo.pontos[0], 200);

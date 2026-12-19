@@ -4,7 +4,7 @@ Bem-vindo ao **Icky Vicky Live**! Um jogo de perguntas e respostas estilo *Jeopa
 
 ## ✨ Funcionalidades
 
-- **4 quadros de perguntas** (200, 300, 400 e 500 pontos): Geral, Letterboxd, Resident Evil, Spotify, 3 verdades 1 mentira, Steam, Celebridades e o Round B (bônus).
+- **3 quadros de perguntas** (200, 300, 400 e 500 pontos): Geral, One Direction, BTS, Filmes, Gatos, Olivia Rodrigo e Jogos Vorazes. Algumas perguntas são de escrever e uma tem foto.
 - **De 1 a 15 jogadores**, com placar entre os rounds.
 - **Dica**: a primeira de cada jogador é grátis; as seguintes custam metade do valor da pergunta.
 - **Roubo**: se o jogador da vez erra, outro pode roubar a pergunta (+50% se acertar, −50% se errar). Se mais de um quiser, a **Roleta** sorteia quem rouba.
@@ -80,8 +80,8 @@ Na tela de abertura, **Baixar este pacote** salva as perguntas atuais como `perg
 }
 ```
 
-- 4 quadros, com 3 categorias cada.
-- 48 perguntas, na ordem dos quadrados: da esquerda para a direita, linha a linha, quadro por quadro.
+- 3 quadros, com 3 categorias cada.
+- 36 perguntas, na ordem dos quadrados: da esquerda para a direita, linha a linha, quadro por quadro.
 - `correta` é o número da resposta certa (1 a 4).
 - `pontos` segue a linha do quadro: 200, 300, 400 e 500.
 

@@ -4,20 +4,19 @@
 // Cada ação devolve null/false quando não vale no momento (ex.: clique repetido), e não mexe em nada.
 
 const MAX_JOGADORES = 15;
-const ROUND_FINAL = 6;
-const VERSAO_SALVO = 1;
+const ROUND_FINAL = 5;
+const VERSAO_SALVO = 2; // 2: tabuleiro de 3 quadros (sem o Round B)
 const PALCO = { largura: 1536, altura: 864 }; // layout original: tela 1920x1080 com zoom de 125% do Windows
-const QUADROS = 4;
+const QUADROS = 3;
 const POR_QUADRO = 12;
 const VALORES = [200, 300, 400, 500]; // uma linha de 3 quadrados para cada valor
-const TITULOS_ROUND = ['Round 1', 'Round 1', 'Round 2', 'Round 2', 'Round 3', 'Round B', 'O FINAL'];
+const TITULOS_ROUND = ['Round 1', 'Round 1', 'Round 2', 'Round 2', 'Round 3', 'O FINAL'];
 // Round em que cada painel fica no centro: antes ele espera à direita, depois sai pela esquerda.
 const CENTRO_NO_ROUND = {
     grid1: 0, titulos1: 0, score: 1,
     grid2: 2, titulos2: 2, score2: 3,
     grid3: 4, titulos3: 4,
-    grid4: 5, titulos4: 5,
-    scald: 6,
+    scald: 5,
 };
 
 const valorDaPosicao = (i) => VALORES[Math.floor((i % POR_QUADRO) / 3)];

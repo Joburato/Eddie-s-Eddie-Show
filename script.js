@@ -95,7 +95,7 @@ function montarTela() {
         }
     });
 
-    for (let q = 1; q <= 4; q++) $('grid' + q).replaceChildren();
+    for (let q = 1; q <= QUADROS; q++) $('grid' + q).replaceChildren();
     const quadrados = perguntas.map((p, i) => {
         const img = criar('img', 'p11', $('grid' + (Math.floor(i / 12) + 1)));
         img.alt = String(p.pontos);
