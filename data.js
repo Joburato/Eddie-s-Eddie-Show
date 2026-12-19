@@ -33,7 +33,7 @@ const PACOTE_PADRAO = {
         { pergunta: "Quem é essa pessoa?", imagem: "imagens/phoebe.jpg", resposta: "Phoebe Bridgers", pontos: 300 },
         { pergunta: "Qual franquia de filmes de terror eu não assisto de jeito nenhum?", respostas: ["Invocação do Mal","Sobrenatural","Pânico","Premonição"], correta: 2, pontos: 300 },
         { pergunta: "Verdadeiro ou falso: gatos de pelagem toda branca e olhos azuis geralmente são surdos.", resposta: "Verdadeiro", pontos: 300 },
-        { pergunta: "Qual dessas é a impostora?", respostas: ["Olivia Rodrigo","Phoebe Bridgers","Zara Larsson","Gracie Abrams"], correta: 4, pontos: 400 },
+        { pergunta: "Qual dessas é a impostora?", respostas: ["Dua Lipa","Sabrina Carpenter","Mckenna Grace","Gracie Abrams"], correta: 4, pontos: 400 },
         { pergunta: "Qual o último filme que eu assisti?", respostas: ["Jogos Vorazes","Crepúsculo","Wicked","Barbie"], correta: 1, pontos: 400 },
         { pergunta: "Verdadeiro ou falso: gatos foram domesticados no antigo Egito.", resposta: "Falso", pontos: 400 },
         { pergunta: "Qual o nome do trio formado por Phoebe Bridgers, Julien Baker e Lucy Dacus?", respostas: ["boygenius","HAIM","The Staves","Muna"], correta: 1, pontos: 500 },
