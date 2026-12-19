@@ -42,16 +42,23 @@ function validarPacote(p) {
         p.perguntas.forEach((q, i) => {
             const n = `Pergunta ${i + 1}`;
             if (!q || !textoValido(q.pergunta)) erros.push(`${n}: falta o texto da pergunta.`);
+            else if ('resposta' in q) { if (!textoValido(q.resposta)) erros.push(`${n}: "resposta" (pergunta de escrever) não pode ficar vazia.`); }
             else if (!Array.isArray(q.respostas) || q.respostas.length !== 4 || !q.respostas.every(textoValido)) erros.push(`${n}: precisa de 4 respostas.`);
             else if (![1, 2, 3, 4].includes(q.correta)) erros.push(`${n}: "correta" precisa ser 1, 2, 3 ou 4.`);
-            else if (q.pontos !== valorDaPosicao(i)) erros.push(`${n}: "pontos" precisa ser ${valorDaPosicao(i)} (linha do quadro).`);
+            if (q && textoValido(q.pergunta) && q.pontos !== valorDaPosicao(i)) erros.push(`${n}: "pontos" precisa ser ${valorDaPosicao(i)} (linha do quadro).`);
         });
     }
     if (erros.length) return { ok: false, erros: erros.slice(0, 5) };
     const pacote = {
         nome: textoValido(p.nome) ? p.nome.trim() : 'Pacote sem nome',
         categorias: p.categorias.map((c) => c.map(String)),
-        perguntas: p.perguntas.map(({ pergunta, respostas, correta, pontos }) => ({ pergunta, respostas: [...respostas], correta, pontos })),
+        // imagem é opcional: caminho ou URL de uma foto mostrada acima das respostas
+        perguntas: p.perguntas.map(({ pergunta, respostas, correta, resposta, pontos, imagem }) => ({
+            pergunta,
+            ...(resposta !== undefined ? { resposta: resposta.trim() } : { respostas: [...respostas], correta }),
+            pontos,
+            ...(textoValido(imagem) && { imagem: imagem.trim() }),
+        })),
     };
     return { ok: true, pacote };
 }
@@ -87,6 +94,10 @@ function criarJogo(nomes, pacote, { segundos = 0, dobros = sortearDobros() } = {
 }
 
 const perguntaAtual = (jogo) => jogo.pacote.perguntas[jogo.atual];
+const ehEscrita = (q) => q.resposta !== undefined;
+// Pergunta de escrever: ignora maiúsculas, acentos e espaços sobrando. Alternativa: compara o número da opção.
+const normalizar = (t) => String(t).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const confere = (q, escolha) => (ehEscrita(q) ? normalizar(escolha) === normalizar(q.resposta) : escolha === q.correta);
 // Só vale mexer na pergunta enquanto ela está aberta na tela (atalho de teclado não age em pergunta fechada).
 const naFase = (jogo, fase) => jogo.aberta && jogo.fase === fase;
 const ehDobro = (jogo, i) => jogo.dobros.includes(i);
@@ -128,7 +139,7 @@ function fecharPergunta(jogo) {
 function responder(jogo, escolha) {
     if (!naFase(jogo, 'pergunta')) return null;
     jogo.escolha = escolha;
-    const acertou = escolha === perguntaAtual(jogo).correta;
+    const acertou = confere(perguntaAtual(jogo), escolha);
     if (acertou) {
         jogo.pontos[jogo.vez] += valor(jogo);
         resolver(jogo, 'acerto');
@@ -150,7 +161,7 @@ function escolherLadrao(jogo, j) {
 function responderRoubo(jogo, escolha) {
     if (!naFase(jogo, 'resposta-roubo')) return null;
     jogo.escolhaRoubo = escolha;
-    const acertou = escolha === perguntaAtual(jogo).correta;
+    const acertou = confere(perguntaAtual(jogo), escolha);
     jogo.pontos[jogo.ladrao] += (acertou ? 1 : -1) * valor(jogo) / 2;
     resolver(jogo, 'roubo');
     return acertou;
@@ -231,7 +242,7 @@ function restaurar(texto) {
     const total = QUADROS * POR_QUADRO;
     const inteiro = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
     const ehLista = (x, ok) => Array.isArray(x) && x.every(ok);
-    const resposta = (x) => x === null || inteiro(x, 1, 4);
+    const resposta = (x) => x === null || inteiro(x, 1, 4) || typeof x === 'string'; // texto: pergunta de escrever
     const ok = n >= 1 && n <= MAX_JOGADORES && ehLista(d.nomes, (x) => typeof x === 'string')
         && ehLista(d.pontos, Number.isFinite) && d.pontos.length === n
         && ehLista(d.dicaGratisUsada, (x) => typeof x === 'boolean') && d.dicaGratisUsada.length === n
@@ -253,7 +264,7 @@ function restaurar(texto) {
 if (typeof module !== 'undefined') {
     module.exports = {
         MAX_JOGADORES, ROUND_FINAL, nomeJogador, validarPacote, sortearDobros, criarJogo,
-        ehDobro, passarVez, definirVez, abrirPergunta, fecharPergunta, responder, candidatosAoRoubo, escolherLadrao,
+        ehDobro, ehEscrita, passarVez, definirVez, abrirPergunta, fecharPergunta, responder, candidatosAoRoubo, escolherLadrao,
         responderRoubo, acertoApresentador, desistir, usarDica, ranking, avancar, voltar, layoutDoRound,
         encaixarPalco, serializar, restaurar,
     };

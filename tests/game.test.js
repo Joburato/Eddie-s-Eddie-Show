@@ -5,6 +5,9 @@ const g = require('../game.js');
 const r = require('../roleta.js');
 
 const PACOTE = g.validarPacote(PACOTE_PADRAO).pacote;
+// Os testes de jogada respondem por posição (ex.: "a 3 é a certa"); fixa as posições para não depender do conteúdo do data.js.
+const CORRETAS_DOS_TESTES = [3,4,2,3,2,1,4,1,2,1,2,3, 3,4,1,2,2,1,1,1,4,4,3,2, 1,2,2,4,1,2,2,4,1,1,3,1, 4,4,3,3,2,4,2,4,2,3,2,2];
+PACOTE.perguntas.forEach((q, i) => { q.correta = CORRETAS_DOS_TESTES[i]; });
 const SEM_DOBRO = { dobros: [] };
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -19,7 +22,7 @@ test('pacote padrão: válido, 48 perguntas e categorias dos 4 quadros', () => {
     const v = g.validarPacote(PACOTE_PADRAO);
     assert.equal(v.ok, true, v.erros?.join(' '));
     assert.equal(PACOTE.perguntas.length, 48);
-    assert.deepEqual(PACOTE.categorias[1], ['Geral', 'Spotify', '3 verdades, 1 mentira']);
+    assert.deepEqual(PACOTE.categorias[1], ['Geral', 'Filmes', 'Gatos']);
 });
 
 test('pacote: recusa formatos errados com mensagem legível', () => {
@@ -241,4 +244,41 @@ test('roleta: desaceleração vai de 0 a 1 e cores são hex válidos', () => {
     assert.equal(r.desaceleracao(0, 100), 0);
     assert.equal(r.desaceleracao(100, 100), 1);
     for (let i = 0; i < 15; i++) assert.match(r.corDaFatia(i, 15), /^#[0-9a-f]{6}$/);
+});
+
+test('pacote: imagem opcional é mantida e imagem vazia é descartada', () => {
+    const comFoto = structuredClone(PACOTE_PADRAO);
+    comFoto.perguntas[0].imagem = ' imagens/foto.jpg ';
+    comFoto.perguntas[1].imagem = '';
+    const v = g.validarPacote(comFoto);
+    assert.equal(v.ok, true);
+    assert.equal(v.pacote.perguntas[0].imagem, 'imagens/foto.jpg');
+    assert.equal('imagem' in v.pacote.perguntas[1], false);
+});
+
+test('pergunta de escrever: confere sem maiúsculas/acentos, roubo por texto e partida salva', () => {
+    const p = structuredClone(PACOTE_PADRAO);
+    p.perguntas[0] = { pergunta: 'Soletre o vilão', resposta: 'Coriolanus Snow', pontos: 200 };
+    p.perguntas[1] = { pergunta: 'Verdadeiro ou falso?', resposta: 'Falso', pontos: 200 };
+    const v = g.validarPacote(p);
+    assert.equal(v.ok, true, v.erros?.join(' '));
+    assert.equal(g.ehEscrita(v.pacote.perguntas[0]), true);
+    assert.equal(g.ehEscrita(v.pacote.perguntas[2]), false);
+
+    const jogo = g.criarJogo(['A', 'B'], v.pacote, { dobros: [47, 47, 47, 47] });
+    g.abrirPergunta(jogo, 0);
+    assert.equal(g.responder(jogo, '  coriolanus   SNÓW '), true);
+    assert.equal(jogo.pontos[0], 200);
+
+    g.fecharPergunta(jogo); // vez passa para B
+    g.abrirPergunta(jogo, 1);
+    assert.equal(g.responder(jogo, 'verdadeiro'), false);
+    g.escolherLadrao(jogo, 0);
+    assert.equal(g.responderRoubo(jogo, 'FALSO'), true);
+    assert.equal(jogo.pontos[0], 300);
+    assert.ok(g.restaurar(g.serializar(jogo)), 'partida com resposta escrita volta do salvo');
+
+    const vazia = structuredClone(p);
+    vazia.perguntas[0].resposta = '  ';
+    assert.match(g.validarPacote(vazia).erros[0], /Pergunta 1: "resposta"/);
 });

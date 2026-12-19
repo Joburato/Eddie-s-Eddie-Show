@@ -91,9 +91,19 @@
 
             <div class="itens">
                 <h1 id="pergunta"></h1>
+                <img id="pergunta-imagem" class="pergunta-imagem" alt="Imagem da pergunta" hidden>
                 <div class="fodder"></div>
 
                 <div class="respostas">
+                    <div id="escrita" class="escrita" hidden>
+                        <p id="escrita-quem" class="escrita-quem"></p>
+                        <form id="escrita-campo" class="escrita-campo" onsubmit="event.preventDefault(); responderEscrita()">
+                            <input type="text" id="escrita-texto" autocomplete="off" placeholder="Escreva a resposta" aria-label="Resposta">
+                            <button type="submit" class="btnpl1">Responder</button>
+                        </form>
+                        <p id="escrita-resultado" class="escrita-resultado" role="status"></p>
+                    </div>
+
                     <div id="options" class="options">
                         <button class="botaoresposta" id="botaoresposta1" onclick="revelar(1)"></button>
                         <button class="botaoresposta" id="botaoresposta2" onclick="revelar(2)"></button>

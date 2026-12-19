@@ -192,7 +192,20 @@ function desenharPergunta() {
     }
 
     $('pergunta').textContent = p.pergunta;
-    p.respostas.forEach((texto, i) => {
+    const foto = $('pergunta-imagem');
+    foto.hidden = !p.imagem;
+    if (p.imagem && foto.getAttribute('src') !== p.imagem) foto.src = p.imagem;
+    $('perguntas').classList.toggle('com-imagem', Boolean(p.imagem));
+    const escrita = ehEscrita(p);
+    const digitando = escrita && (fase === 'pergunta' || fase === 'resposta-roubo');
+    $('escrita').hidden = !escrita;
+    $('escrita-campo').hidden = !digitando;
+    $('escrita-quem').textContent = fase === 'resposta-roubo' ? `Roubo: ${jogo.nomes[jogo.ladrao]} responde` : '';
+    $('escrita-resultado').textContent = !escrita || digitando ? ''
+        : fase === 'roubo' ? `Resposta dada: ${escolha}`
+        : `Resposta certa: ${p.resposta}`;
+    if (!digitando) $('escrita-texto').value = '';
+    (p.respostas || []).forEach((texto, i) => {
         const k = i + 1;
         botao(k).textContent = texto;
         botaoRoubo(k).textContent = texto;
@@ -201,8 +214,8 @@ function desenharPergunta() {
     });
 
     const telaDoRoubo = fase === 'resposta-roubo' || resolucao === 'roubo';
-    mostrar('options', fase !== 'roubo' && !telaDoRoubo, 'grid');
-    mostrar('options1', telaDoRoubo, 'grid');
+    mostrar('options', !escrita && fase !== 'roubo' && !telaDoRoubo, 'grid');
+    mostrar('options1', !escrita && telaDoRoubo, 'grid');
     mostrar('opcoes', fase === 'roubo', 'grid');
     tela.ladroes.forEach((b, i) => { b.style.display = i === jogo.vez ? 'none' : 'block'; });
     mostrar('btn-roleta', candidatosAoRoubo(jogo).length >= 2);
@@ -260,6 +273,14 @@ function revelar(k) {
 function revelar1(k) {
     const acertou = agir((j) => responderRoubo(j, k));
     if (acertou !== null) tocar(acertou ? som.correto : som.errado);
+}
+
+// Pergunta de escrever: o mesmo caminho das alternativas, mas com o texto digitado.
+function responderEscrita() {
+    const texto = $('escrita-texto').value.trim();
+    if (!texto || !jogo) return;
+    if (jogo.fase === 'pergunta') revelar(texto);
+    else if (jogo.fase === 'resposta-roubo') revelar1(texto);
 }
 
 function certo() { if (agir(acertoApresentador)) tocar(som.correto); }
@@ -464,7 +485,7 @@ addEventListener('keydown', (e) => {
         return;
     }
     const k = Number(e.key);
-    if (k >= 1 && k <= 4) {
+    if (k >= 1 && k <= 4 && jogo.aberta && !ehEscrita(jogo.pacote.perguntas[jogo.atual])) {
         if (jogo.fase === 'pergunta') revelar(k);
         else if (jogo.fase === 'resposta-roubo') revelar1(k);
         return;
